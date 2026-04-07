@@ -38,8 +38,9 @@ const ShipmentItem = sequelize.define('ShipmentItem', {
 }, {
   tableName: 'shipment_items',
   timestamps: true,
+  underscored: true,
   indexes: [
-    { fields: ['shipmentId'] }
+    { fields: ['shipment_id'] }
   ]
 });
 

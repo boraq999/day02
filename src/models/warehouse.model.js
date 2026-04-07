@@ -36,9 +36,10 @@ const Warehouse = sequelize.define('Warehouse', {
 }, {
   tableName: 'warehouses',
   timestamps: true,
+  underscored: true,
   indexes: [
     { fields: ['code'] },
-    { fields: ['isActive'] }
+    { fields: ['is_active'] }
   ]
 });
 

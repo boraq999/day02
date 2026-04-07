@@ -67,12 +67,13 @@ const Pickup = sequelize.define('Pickup', {
 }, {
   tableName: 'pickups',
   timestamps: true,
+  underscored: true,
   indexes: [
-    { fields: ['storeId'] },
-    { fields: ['pickerId'] },
+    { fields: ['store_id'] },
+    { fields: ['picker_id'] },
     { fields: ['status'] },
     { fields: ['type'] },
-    { fields: ['scheduledDate'] }
+    { fields: ['scheduled_date'] }
   ]
 });
 

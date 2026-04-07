@@ -63,10 +63,11 @@ const Exchange = sequelize.define('Exchange', {
 }, {
   tableName: 'exchanges',
   timestamps: true,
+  underscored: true,
   indexes: [
-    { fields: ['originalShipmentId'] },
-    { fields: ['newShipmentId'] },
-    { fields: ['storeId'] },
+    { fields: ['original_shipment_id'] },
+    { fields: ['new_shipment_id'] },
+    { fields: ['store_id'] },
     { fields: ['status'] }
   ]
 });

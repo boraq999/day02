@@ -45,8 +45,9 @@ const SubscriptionPlan = sequelize.define('SubscriptionPlan', {
 }, {
   tableName: 'subscription_plans',
   timestamps: true,
+  underscored: true,
   indexes: [
-    { fields: ['isActive'] }
+    { fields: ['is_active'] }
   ]
 });
 

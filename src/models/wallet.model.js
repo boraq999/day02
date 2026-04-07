@@ -37,8 +37,9 @@ const Wallet = sequelize.define('Wallet', {
 }, {
   tableName: 'wallets',
   timestamps: true,
+  underscored: true,
   indexes: [
-    { fields: ['userId'], unique: true }
+    { fields: ['user_id'], unique: true }
   ]
 });
 

@@ -67,13 +67,14 @@ const Transaction = sequelize.define('Transaction', {
 }, {
   tableName: 'transactions',
   timestamps: true,
+  underscored: true,
   indexes: [
-    { fields: ['walletId'] },
+    { fields: ['wallet_id'] },
     { fields: ['type'] },
-    { fields: ['shipmentId'] },
-    { fields: ['settlementId'] },
-    { fields: ['remittanceId'] },
-    { fields: ['createdAt'] }
+    { fields: ['shipment_id'] },
+    { fields: ['settlement_id'] },
+    { fields: ['remittance_id'] },
+    { fields: ['created_at'] }
   ]
 });
 

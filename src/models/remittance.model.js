@@ -51,11 +51,12 @@ const Remittance = sequelize.define('Remittance', {
 }, {
   tableName: 'remittances',
   timestamps: true,
+  underscored: true,
   indexes: [
-    { fields: ['driverId'] },
-    { fields: ['runsheetId'] },
+    { fields: ['driver_id'] },
+    { fields: ['runsheet_id'] },
     { fields: ['code'], unique: true },
-    { fields: ['receivedAt'] }
+    { fields: ['received_at'] }
   ]
 });
 

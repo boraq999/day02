@@ -72,12 +72,13 @@ const Settlement = sequelize.define('Settlement', {
 }, {
   tableName: 'settlements',
   timestamps: true,
+  underscored: true,
   indexes: [
-    { fields: ['storeId'] },
+    { fields: ['store_id'] },
     { fields: ['code'], unique: true },
     { fields: ['status'] },
-    { fields: ['periodStart'] },
-    { fields: ['periodEnd'] }
+    { fields: ['period_start'] },
+    { fields: ['period_end'] }
   ]
 });
 

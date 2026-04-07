@@ -47,11 +47,12 @@ const StoreSubscription = sequelize.define('StoreSubscription', {
 }, {
   tableName: 'store_subscriptions',
   timestamps: true,
+  underscored: true,
   indexes: [
-    { fields: ['storeId'] },
-    { fields: ['planId'] },
+    { fields: ['store_id'] },
+    { fields: ['plan_id'] },
     { fields: ['status'] },
-    { fields: ['endDate'] }
+    { fields: ['end_date'] }
   ]
 });
 

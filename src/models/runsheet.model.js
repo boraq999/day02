@@ -68,10 +68,11 @@ const Runsheet = sequelize.define('Runsheet', {
 }, {
   tableName: 'runsheets',
   timestamps: true,
+  underscored: true,
   indexes: [
     { fields: ['code'], unique: true },
-    { fields: ['driverId'] },
-    { fields: ['dispatcherId'] },
+    { fields: ['driver_id'] },
+    { fields: ['dispatcher_id'] },
     { fields: ['status'] },
     { fields: ['date'] }
   ]

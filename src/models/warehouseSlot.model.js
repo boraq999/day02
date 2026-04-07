@@ -32,10 +32,11 @@ const WarehouseSlot = sequelize.define('WarehouseSlot', {
 }, {
   tableName: 'warehouse_slots',
   timestamps: true,
+  underscored: true,
   indexes: [
-    { fields: ['warehouseId'] },
-    { fields: ['isOccupied'] },
-    { fields: ['warehouseId', 'aisle', 'shelf'], unique: true }
+    { fields: ['warehouse_id'] },
+    { fields: ['is_occupied'] },
+    { fields: ['warehouse_id', 'aisle', 'shelf'], unique: true }
   ]
 });
 

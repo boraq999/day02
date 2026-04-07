@@ -48,9 +48,10 @@ const Store = sequelize.define('Store', {
 }, {
   tableName: 'stores',
   timestamps: true,
+  underscored: true,
   indexes: [
-    { fields: ['userId'] },
-    { fields: ['zoneId'] },
+    { fields: ['user_id'] },
+    { fields: ['zone_id'] },
     { fields: ['status'] }
   ]
 });

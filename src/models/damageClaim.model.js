@@ -68,11 +68,12 @@ const DamageClaim = sequelize.define('DamageClaim', {
 }, {
   tableName: 'damage_claims',
   timestamps: true,
+  underscored: true,
   indexes: [
-    { fields: ['shipmentId'] },
-    { fields: ['reportedBy'] },
+    { fields: ['shipment_id'] },
+    { fields: ['reported_by'] },
     { fields: ['status'] },
-    { fields: ['damageType'] }
+    { fields: ['damage_type'] }
   ]
 });
 

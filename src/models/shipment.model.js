@@ -131,17 +131,18 @@ const Shipment = sequelize.define('Shipment', {
 }, {
   tableName: 'shipments',
   timestamps: true,
+  underscored: true,
   indexes: [
-    { fields: ['waybillNumber'], unique: true },
-    { fields: ['storeId'] },
-    { fields: ['pickerId'] },
-    { fields: ['driverId'] },
-    { fields: ['warehouseId'] },
-    { fields: ['runsheetId'] },
-    { fields: ['zoneId'] },
+    { fields: ['waybill_number'], unique: true },
+    { fields: ['store_id'] },
+    { fields: ['picker_id'] },
+    { fields: ['driver_id'] },
+    { fields: ['warehouse_id'] },
+    { fields: ['runsheet_id'] },
+    { fields: ['zone_id'] },
     { fields: ['status'] },
     { fields: ['type'] },
-    { fields: ['createdAt'] }
+    { fields: ['created_at'] }
   ]
 });
 

@@ -29,6 +29,7 @@ const Zone = sequelize.define('Zone', {
 }, {
   tableName: 'zones',
   timestamps: true,
+  underscored: true,
   indexes: [
     { fields: ['code'] },
     { fields: ['name'] }

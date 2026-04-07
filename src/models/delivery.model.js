@@ -60,10 +60,11 @@ const Delivery = sequelize.define('Delivery', {
 }, {
   tableName: 'deliveries',
   timestamps: true,
+  underscored: true,
   indexes: [
-    { fields: ['shipmentId'] },
-    { fields: ['driverId'] },
-    { fields: ['deliveredAt'] }
+    { fields: ['shipment_id'] },
+    { fields: ['driver_id'] },
+    { fields: ['delivered_at'] }
   ]
 });
 
