@@ -12,6 +12,7 @@
 - **إدارة المخزن** مع تحديد المواقع
 - **قوائم السير** للسائقين
 - **الاستبدالات والتوالف**
+- **🎨 واجهة اختبار API احترافية** (HTML + CSS + JS)
 
 ## 🛠️ التقنيات المستخدمة
 
@@ -40,6 +41,32 @@ npm start
 
 # أو للتطوير
 npm run dev
+
+# إضافة البيانات التجريبية
+npm run seed
+```
+
+## 🎨 واجهة اختبار API
+
+النظام يأتي مع **واجهة اختبار API احترافية** مبنية بـ HTML + CSS + JavaScript:
+
+### الوصول للواجهة:
+```
+http://localhost:5000
+```
+
+### المميزات:
+- ✅ تسجيل دخول سهل مع أزرار ملء سريع
+- ✅ 38 endpoint جاهز للاختبار
+- ✅ واجهة عربية احترافية
+- ✅ عرض Response مع JSON Pretty Print
+- ✅ نسخ cURL Commands
+- ✅ تصميم Responsive
+
+### للمزيد:
+- راجع `API_TESTER_README.md` - دليل شامل
+- راجع `USAGE_GUIDE.md` - دليل مصور
+
 ```
 
 ## 🔧 الإعدادات (.env)
@@ -145,6 +172,19 @@ JWT_EXPIRE=7d
 - نظام مالي متكامل مع المحافظ والتسويات
 - دعم الاشتراكات مع خصومات
 - تتبع كامل لدورة حياة الشحنة
+
+## 📚 الوثائق الكاملة
+
+جميع الوثائق التفصيلية موجودة في مجلد `docs/`:
+
+- **[docs/QUICKSTART.md](docs/QUICKSTART.md)** - دليل البدء السريع
+- **[docs/API_EXAMPLES.md](docs/API_EXAMPLES.md)** - أمثلة استخدام API
+- **[docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md)** - هيكل المشروع
+- **[docs/SUMMARY.md](docs/SUMMARY.md)** - ملخص شامل
+- **[docs/API_TESTER_README.md](docs/API_TESTER_README.md)** - دليل واجهة الاختبار
+- **[docs/USAGE_GUIDE.md](docs/USAGE_GUIDE.md)** - دليل مصور
+
+راجع **[docs/README.md](docs/README.md)** للفهرس الكامل.
 
 ## 🚀 المراحل القادمة
 

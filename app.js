@@ -14,6 +14,9 @@ const pickerRoutes = require('./src/routes/picker.routes');
 const warehouseRoutes = require('./src/routes/warehouse.routes');
 const dispatcherRoutes = require('./src/routes/dispatcher.routes');
 const driverRoutes = require('./src/routes/driver.routes');
+const exchangeRoutes = require('./src/routes/exchange.routes');
+const subscriptionRoutes = require('./src/routes/subscription.routes');
+const financeRoutes = require('./src/routes/finance.routes');
 
 const app = express();
 
@@ -25,6 +28,12 @@ app.use(morgan('dev'));
 
 // Static files
 app.use('/uploads', express.static('uploads'));
+app.use('/api-tester', express.static('public'));
+
+// Serve API Tester on root
+app.get('/', (req, res) => {
+  res.sendFile(__dirname + '/public/index.html');
+});
 
 // Routes
 app.use('/api/auth', authRoutes);
@@ -34,6 +43,9 @@ app.use('/api/picker', pickerRoutes);
 app.use('/api/warehouse', warehouseRoutes);
 app.use('/api/dispatcher', dispatcherRoutes);
 app.use('/api/driver', driverRoutes);
+app.use('/api/exchanges', exchangeRoutes);
+app.use('/api/subscriptions', subscriptionRoutes);
+app.use('/api/finance', financeRoutes);
 
 // Health check
 app.get('/health', (req, res) => {
