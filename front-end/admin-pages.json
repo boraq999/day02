@@ -1,0 +1,530 @@
+{
+  "role": "Admin",
+  "roleArabic": "المدير",
+  "description": "المدير العام للنظام - يدير المستخدمين والمتاجر والاشتراكات والتسويات",
+  "totalPages": 8,
+  "pages": [
+    {
+      "id": 1,
+      "pageName": "Dashboard",
+      "pageNameArabic": "لوحة التحكم الرئيسية",
+      "route": "/admin/dashboard",
+      "description": "نظرة عامة على إحصائيات النظام الكاملة",
+      "displayContent": [
+        "إجمالي عدد المستخدمين (حسب الدور)",
+        "إجمالي عدد المتاجر (نشط، معلق، غير نشط)",
+        "إجمالي عدد الشحنات (حسب الحالة)",
+        "الإيرادات الشهرية والسنوية",
+        "التسويات المعلقة",
+        "الاشتراكات النشطة والمنتهية",
+        "رسوم بيانية للأداء",
+        "آخر الأنشطة"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/admin/dashboard/stats",
+          "description": "جلب إحصائيات Dashboard",
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Statistics Cards",
+        "Charts (Line, Bar, Pie)",
+        "Recent Activities Table",
+        "Quick Actions Buttons"
+      ],
+      "requirements": [
+        "عرض الإحصائيات في بطاقات ملونة",
+        "رسوم بيانية تفاعلية",
+        "تحديث تلقائي كل 30 ثانية",
+        "فلاتر حسب التاريخ (يوم، أسبوع، شهر، سنة)"
+      ]
+    },
+    {
+      "id": 2,
+      "pageName": "Users Management",
+      "pageNameArabic": "إدارة المستخدمين",
+      "route": "/admin/users",
+      "description": "إدارة جميع مستخدمي النظام (إنشاء، تعديل، عرض)",
+      "displayContent": [
+        "جدول بجميع المستخدمين",
+        "الاسم، البريد الإلكتروني، الهاتف، الدور، الحالة",
+        "تاريخ الإنشاء",
+        "أزرار الإجراءات (تعديل، تعطيل، حذف)"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/admin/users",
+          "description": "جلب قائمة المستخدمين",
+          "queryParams": ["page", "limit", "role", "status", "search"],
+          "requiredAuth": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/admin/users",
+          "description": "إنشاء مستخدم جديد",
+          "bodyParams": {
+            "name": "string (required)",
+            "email": "string (required, email format)",
+            "password": "string (required, min 6 chars)",
+            "phone": "string (required)",
+            "role": "string (required: admin, store, picker, warehouse_manager, dispatcher, driver)",
+            "status": "string (optional: active, inactive, suspended)"
+          },
+          "requiredAuth": true
+        },
+        {
+          "method": "PUT",
+          "endpoint": "/api/admin/users/:id",
+          "description": "تعديل بيانات مستخدم",
+          "bodyParams": {
+            "name": "string (optional)",
+            "email": "string (optional)",
+            "phone": "string (optional)",
+            "status": "string (optional)"
+          },
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Data Table with Pagination",
+        "Search Bar",
+        "Filter Dropdowns (Role, Status)",
+        "Create User Modal/Form",
+        "Edit User Modal/Form",
+        "Delete Confirmation Dialog"
+      ],
+      "requirements": [
+        "جدول قابل للفرز والبحث",
+        "Pagination (10, 25, 50 لكل صفحة)",
+        "فلاتر حسب الدور والحالة",
+        "نموذج إنشاء مستخدم مع validation",
+        "تأكيد قبل الحذف",
+        "عرض رسالة نجاح/خطأ بعد كل عملية"
+      ]
+    },
+    {
+      "id": 3,
+      "pageName": "Stores Management",
+      "pageNameArabic": "إدارة المتاجر",
+      "route": "/admin/stores",
+      "description": "إدارة المتاجر (إنشاء، تعديل، عرض، تفعيل اشتراكات)",
+      "displayContent": [
+        "جدول بجميع المتاجر",
+        "اسم المتجر، المالك، الهاتف، العنوان، المنطقة",
+        "حالة الاشتراك (نشط، منتهي، بدون اشتراك)",
+        "الحالة (نشط، معلق، غير نشط)",
+        "عدد الشحنات",
+        "أزرار الإجراءات"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/admin/stores",
+          "description": "جلب قائمة المتاجر",
+          "queryParams": ["page", "limit", "status", "zoneId", "search"],
+          "requiredAuth": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/admin/stores",
+          "description": "إنشاء متجر جديد",
+          "bodyParams": {
+            "userId": "integer (required)",
+            "name": "string (required)",
+            "phone": "string (required)",
+            "address": "string (required)",
+            "zoneId": "integer (required)",
+            "latitude": "decimal (optional)",
+            "longitude": "decimal (optional)"
+          },
+          "requiredAuth": true
+        },
+        {
+          "method": "PUT",
+          "endpoint": "/api/admin/stores/:id",
+          "description": "تعديل بيانات متجر",
+          "bodyParams": {
+            "name": "string (optional)",
+            "phone": "string (optional)",
+            "address": "string (optional)",
+            "status": "string (optional)"
+          },
+          "requiredAuth": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/admin/zones",
+          "description": "جلب قائمة المناطق (للاختيار عند الإنشاء)",
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Data Table with Pagination",
+        "Search Bar",
+        "Filter Dropdowns (Status, Zone)",
+        "Create Store Modal/Form",
+        "Edit Store Modal/Form",
+        "Store Details Modal",
+        "Subscription Badge"
+      ],
+      "requirements": [
+        "جدول قابل للفرز والبحث",
+        "عرض حالة الاشتراك بألوان مميزة",
+        "نموذج إنشاء متجر مع اختيار المستخدم والمنطقة",
+        "إمكانية تحديد الموقع على الخريطة (optional)",
+        "عرض تفاصيل المتجر في modal منفصل"
+      ]
+    },
+    {
+      "id": 4,
+      "pageName": "Subscription Plans",
+      "pageNameArabic": "خطط الاشتراك",
+      "route": "/admin/subscription-plans",
+      "description": "إدارة خطط الاشتراك (إنشاء، تعديل، عرض)",
+      "displayContent": [
+        "بطاقات أو جدول بخطط الاشتراك",
+        "اسم الخطة، الرسوم الشهرية",
+        "عدد الشحنات المجانية",
+        "عدد التجميعات المجانية",
+        "نسبة الخصم على رسوم التوصيل",
+        "الميزات الإضافية",
+        "عدد المتاجر المشتركة"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/admin/subscription-plans",
+          "description": "جلب قائمة خطط الاشتراك",
+          "requiredAuth": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/admin/subscription-plans",
+          "description": "إنشاء خطة اشتراك جديدة",
+          "bodyParams": {
+            "name": "string (required)",
+            "monthlyFee": "decimal (required)",
+            "freeShipments": "integer (optional, default 0)",
+            "freePickups": "integer (optional, default 0)",
+            "deliveryFeeDiscount": "decimal (optional, default 0)",
+            "features": "json (optional)"
+          },
+          "requiredAuth": true
+        },
+        {
+          "method": "PUT",
+          "endpoint": "/api/admin/subscription-plans/:id",
+          "description": "تعديل خطة اشتراك",
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Pricing Cards",
+        "Create Plan Modal/Form",
+        "Edit Plan Modal/Form",
+        "Features List",
+        "Statistics per Plan"
+      ],
+      "requirements": [
+        "عرض الخطط في بطاقات جذابة (مثل صفحات Pricing)",
+        "تمييز الخطة الأكثر شعبية",
+        "نموذج إنشاء خطة مع validation",
+        "إمكانية إضافة ميزات إضافية (JSON editor)",
+        "عرض عدد المتاجر المشتركة في كل خطة"
+      ]
+    },
+    {
+      "id": 5,
+      "pageName": "Store Subscriptions",
+      "pageNameArabic": "اشتراكات المتاجر",
+      "route": "/admin/subscriptions",
+      "description": "إدارة اشتراكات المتاجر (تفعيل، تجديد، إلغاء)",
+      "displayContent": [
+        "جدول بجميع الاشتراكات",
+        "اسم المتجر، الخطة، تاريخ البداية والنهاية",
+        "الحالة (نشط، منتهي، ملغي)",
+        "الاستخدام (شحنات، تجميعات)",
+        "أزرار الإجراءات (تجديد، إلغاء)"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/admin/subscriptions",
+          "description": "جلب قائمة الاشتراكات",
+          "queryParams": ["page", "limit", "status", "storeId", "planId"],
+          "requiredAuth": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/admin/stores/:id/subscribe",
+          "description": "تفعيل اشتراك لمتجر",
+          "bodyParams": {
+            "planId": "integer (required)",
+            "startDate": "date (required, ISO8601)",
+            "endDate": "date (required, ISO8601)"
+          },
+          "requiredAuth": true
+        },
+        {
+          "method": "PUT",
+          "endpoint": "/api/admin/subscriptions/:id/renew",
+          "description": "تجديد اشتراك",
+          "requiredAuth": true
+        },
+        {
+          "method": "PUT",
+          "endpoint": "/api/admin/subscriptions/:id/cancel",
+          "description": "إلغاء اشتراك",
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Data Table with Pagination",
+        "Filter Dropdowns (Status, Plan)",
+        "Subscribe Store Modal",
+        "Date Range Picker",
+        "Usage Progress Bars",
+        "Renewal Confirmation Dialog"
+      ],
+      "requirements": [
+        "جدول قابل للفرز والفلترة",
+        "عرض الاستخدام في progress bars",
+        "تنبيه للاشتراكات القريبة من الانتهاء",
+        "نموذج تفعيل اشتراك مع اختيار المتجر والخطة",
+        "Date picker لتحديد فترة الاشتراك",
+        "تأكيد قبل الإلغاء"
+      ]
+    },
+    {
+      "id": 6,
+      "pageName": "All Shipments",
+      "pageNameArabic": "جميع الشحنات",
+      "route": "/admin/shipments",
+      "description": "عرض ومراقبة جميع الشحنات في النظام",
+      "displayContent": [
+        "جدول بجميع الشحنات",
+        "رقم البوليصة، المتجر، المستلم",
+        "الحالة، النوع، المنطقة",
+        "مبلغ التحصيل، رسوم التوصيل",
+        "تاريخ الإنشاء",
+        "السائق المعين (إن وجد)",
+        "أزرار عرض التفاصيل"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/admin/shipments",
+          "description": "جلب جميع الشحنات",
+          "queryParams": [
+            "page",
+            "limit",
+            "status",
+            "type",
+            "storeId",
+            "driverId",
+            "zoneId",
+            "dateFrom",
+            "dateTo",
+            "search"
+          ],
+          "requiredAuth": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/admin/shipments/:waybillNumber",
+          "description": "جلب تفاصيل شحنة محددة",
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Data Table with Advanced Filters",
+        "Search Bar (by waybill number)",
+        "Multiple Filter Dropdowns",
+        "Date Range Picker",
+        "Status Badges",
+        "Shipment Details Modal",
+        "Export to Excel Button"
+      ],
+      "requirements": [
+        "جدول قابل للفرز والبحث المتقدم",
+        "فلاتر متعددة (الحالة، النوع، المتجر، السائق، المنطقة، التاريخ)",
+        "عرض الحالة بألوان مميزة",
+        "modal لعرض تفاصيل الشحنة الكاملة",
+        "إمكانية تصدير البيانات إلى Excel",
+        "Pagination مع عرض إجمالي العدد"
+      ]
+    },
+    {
+      "id": 7,
+      "pageName": "Settlements",
+      "pageNameArabic": "التسويات المالية",
+      "route": "/admin/settlements",
+      "description": "إدارة واعتماد التسويات المالية للمتاجر",
+      "displayContent": [
+        "جدول بجميع التسويات",
+        "اسم المتجر، الفترة (من - إلى)",
+        "إجمالي COD المحصل",
+        "إجمالي الرسوم",
+        "صافي المبلغ",
+        "الحالة (معلق، معتمد، مدفوع، مرفوض)",
+        "تاريخ الإنشاء والاعتماد",
+        "أزرار الإجراءات (اعتماد، رفض، تفاصيل)"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/admin/settlements",
+          "description": "جلب قائمة التسويات",
+          "queryParams": ["page", "limit", "status", "storeId", "dateFrom", "dateTo"],
+          "requiredAuth": true
+        },
+        {
+          "method": "PUT",
+          "endpoint": "/api/admin/settlements/:id/approve",
+          "description": "اعتماد تسوية",
+          "bodyParams": {
+            "notes": "string (optional)"
+          },
+          "requiredAuth": true
+        },
+        {
+          "method": "PUT",
+          "endpoint": "/api/admin/settlements/:id/reject",
+          "description": "رفض تسوية",
+          "bodyParams": {
+            "reason": "string (required)"
+          },
+          "requiredAuth": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/admin/settlements/:id/details",
+          "description": "جلب تفاصيل تسوية (الشحنات والمعاملات)",
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Data Table with Pagination",
+        "Filter Dropdowns (Status, Store)",
+        "Date Range Picker",
+        "Settlement Details Modal",
+        "Approve Confirmation Dialog",
+        "Reject Reason Modal",
+        "Amount Summary Cards"
+      ],
+      "requirements": [
+        "جدول قابل للفرز والفلترة",
+        "عرض الحالة بألوان مميزة",
+        "modal لعرض تفاصيل التسوية (الشحنات، المعاملات)",
+        "نموذج اعتماد مع إمكانية إضافة ملاحظات",
+        "نموذج رفض مع سبب إلزامي",
+        "عرض ملخص المبالغ في بطاقات",
+        "تنبيه للتسويات المعلقة"
+      ]
+    },
+    {
+      "id": 8,
+      "pageName": "Reports & Analytics",
+      "pageNameArabic": "التقارير والتحليلات",
+      "route": "/admin/reports",
+      "description": "تقارير شاملة وتحليلات للأداء",
+      "displayContent": [
+        "تقرير الشحنات (حسب الحالة، النوع، المنطقة)",
+        "تقرير المتاجر (الأكثر شحناً)",
+        "تقرير السائقين (الأداء)",
+        "تقرير مالي (الإيرادات، الرسوم)",
+        "رسوم بيانية تفاعلية",
+        "إمكانية تصدير التقارير"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/admin/reports/shipments",
+          "description": "تقرير الشحنات",
+          "queryParams": ["dateFrom", "dateTo", "groupBy"],
+          "requiredAuth": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/admin/reports/stores",
+          "description": "تقرير المتاجر",
+          "queryParams": ["dateFrom", "dateTo", "sortBy"],
+          "requiredAuth": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/admin/reports/drivers",
+          "description": "تقرير السائقين",
+          "queryParams": ["dateFrom", "dateTo"],
+          "requiredAuth": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/admin/reports/financial",
+          "description": "تقرير مالي",
+          "queryParams": ["dateFrom", "dateTo", "groupBy"],
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Date Range Picker",
+        "Report Type Selector",
+        "Charts (Line, Bar, Pie, Area)",
+        "Data Tables",
+        "Export Buttons (PDF, Excel, CSV)",
+        "Filter Options",
+        "Summary Cards"
+      ],
+      "requirements": [
+        "واجهة تفاعلية لاختيار نوع التقرير",
+        "فلاتر حسب التاريخ والمعايير الأخرى",
+        "رسوم بيانية تفاعلية (Chart.js أو Recharts)",
+        "إمكانية تصدير التقارير بصيغ متعددة",
+        "عرض ملخص سريع في بطاقات",
+        "تحديث البيانات عند تغيير الفلاتر"
+      ]
+    }
+  ],
+  "sharedComponents": [
+    "Header with User Info & Logout",
+    "Sidebar Navigation",
+    "Breadcrumbs",
+    "Notifications Dropdown",
+    "Loading Spinner",
+    "Toast Messages",
+    "Confirmation Dialogs",
+    "Error Boundary"
+  ],
+  "permissions": [
+    "إدارة كاملة للنظام",
+    "إنشاء وتعديل المستخدمين",
+    "إنشاء وإدارة المتاجر",
+    "إدارة خطط الاشتراك",
+    "اعتماد التسويات",
+    "عرض جميع البيانات",
+    "الوصول للتقارير والتحليلات"
+  ],
+  "navigationFlow": {
+    "afterLogin": "/admin/dashboard",
+    "mainMenu": [
+      "Dashboard",
+      "Users",
+      "Stores",
+      "Subscription Plans",
+      "Subscriptions",
+      "Shipments",
+      "Settlements",
+      "Reports"
+    ]
+  },
+  "notes": [
+    "Admin له صلاحيات كاملة على النظام",
+    "يجب التحقق من الصلاحيات في كل API call",
+    "استخدام JWT Token في Header: Authorization: Bearer <token>",
+    "جميع التواريخ بصيغة ISO8601",
+    "جميع المبالغ بالدينار الليبي (LYD)"
+  ]
+}

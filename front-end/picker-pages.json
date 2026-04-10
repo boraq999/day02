@@ -1,0 +1,224 @@
+{
+  "role": "Picker",
+  "roleArabic": "مندوب التجميع",
+  "description": "مندوب التجميع - يستلم مهام التجميع من المتاجر ويسلمها للمخزن",
+  "totalPages": 4,
+  "pages": [
+    {
+      "id": 1,
+      "pageName": "Dashboard",
+      "pageNameArabic": "لوحة التحكم",
+      "route": "/picker/dashboard",
+      "description": "نظرة عامة على مهام التجميع",
+      "displayContent": [
+        "عدد المهام المتاحة",
+        "عدد المهام الجارية",
+        "عدد المهام المكتملة اليوم",
+        "إجمالي الشحنات المجمعة",
+        "المهام القادمة",
+        "إحصائيات الأداء"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/picker/dashboard/stats",
+          "description": "جلب إحصائيات Dashboard",
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Statistics Cards",
+        "Today's Tasks Summary",
+        "Performance Chart",
+        "Quick Actions"
+      ],
+      "requirements": [
+        "عرض الإحصائيات في بطاقات ملونة",
+        "عرض المهام القادمة",
+        "رسم بياني للأداء الأسبوعي",
+        "أزرار سريعة للانتقال للمهام"
+      ]
+    },
+    {
+      "id": 2,
+      "pageName": "Available Tasks",
+      "pageNameArabic": "المهام المتاحة",
+      "route": "/picker/tasks",
+      "description": "عرض مهام التجميع المتاحة",
+      "displayContent": [
+        "قائمة بمهام التجميع المتاحة",
+        "اسم المتجر، العنوان، الهاتف",
+        "نوع التجميع (مجدول، مستعجل)",
+        "التاريخ المجدول",
+        "عدد الشحنات المتوقع",
+        "المنطقة",
+        "زر قبول المهمة"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/picker/tasks",
+          "description": "جلب المهام المتاحة",
+          "queryParams": ["status", "type", "date"],
+          "requiredAuth": true
+        },
+        {
+          "method": "PUT",
+          "endpoint": "/api/picker/tasks/:id/accept",
+          "description": "قبول مهمة تجميع",
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Tasks List/Cards",
+        "Filter Options (Type, Date)",
+        "Task Details Card",
+        "Accept Button",
+        "Map View (optional)",
+        "Confirmation Dialog"
+      ],
+      "requirements": [
+        "عرض المهام في بطاقات أو قائمة",
+        "فلاتر حسب النوع والتاريخ",
+        "عرض معلومات المتجر بوضوح",
+        "زر قبول واضح مع تأكيد",
+        "إمكانية عرض موقع المتجر على الخريطة (optional)",
+        "تحديث القائمة بعد قبول المهمة"
+      ]
+    },
+    {
+      "id": 3,
+      "pageName": "My Tasks",
+      "pageNameArabic": "مهامي",
+      "route": "/picker/my-tasks",
+      "description": "عرض المهام المقبولة والجارية",
+      "displayContent": [
+        "قائمة بالمهام المقبولة",
+        "اسم المتجر، العنوان، الهاتف",
+        "الحالة (معين، جاري، مكتمل)",
+        "التاريخ المجدول",
+        "عدد الشحنات المتوقع/الفعلي",
+        "أزرار الإجراءات (بدء، إكمال)"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/picker/tasks",
+          "description": "جلب مهامي",
+          "queryParams": ["status=assigned,in_progress"],
+          "requiredAuth": true
+        },
+        {
+          "method": "PUT",
+          "endpoint": "/api/picker/tasks/:id/start",
+          "description": "بدء التجميع",
+          "requiredAuth": true
+        },
+        {
+          "method": "PUT",
+          "endpoint": "/api/picker/tasks/:id/complete",
+          "description": "إكمال التجميع",
+          "bodyParams": {
+            "actualShipments": "integer (required, min 0)",
+            "notes": "string (optional)"
+          },
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Tasks List with Status",
+        "Start Pickup Button",
+        "Complete Pickup Modal/Form",
+        "Number Input (Actual Shipments)",
+        "Notes Textarea",
+        "Status Badges",
+        "Navigation to Store (Map)"
+      ],
+      "requirements": [
+        "عرض المهام حسب الحالة",
+        "زر بدء التجميع (يغير الحالة إلى جاري)",
+        "نموذج إكمال التجميع مع إدخال عدد الشحنات الفعلي",
+        "إمكانية إضافة ملاحظات",
+        "تأكيد قبل الإكمال",
+        "عرض رسالة نجاح بعد الإكمال",
+        "إمكانية فتح الموقع في تطبيق الخرائط"
+      ]
+    },
+    {
+      "id": 4,
+      "pageName": "Completed Tasks",
+      "pageNameArabic": "المهام المكتملة",
+      "route": "/picker/completed",
+      "description": "عرض سجل المهام المكتملة",
+      "displayContent": [
+        "قائمة بالمهام المكتملة",
+        "اسم المتجر",
+        "تاريخ التجميع",
+        "عدد الشحنات المجمعة",
+        "الملاحظات",
+        "تاريخ التسليم للمخزن"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/picker/tasks",
+          "description": "جلب المهام المكتملة",
+          "queryParams": ["status=completed", "page", "limit", "dateFrom", "dateTo"],
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Completed Tasks Table",
+        "Date Range Picker",
+        "Pagination",
+        "Task Details Modal",
+        "Statistics Summary"
+      ],
+      "requirements": [
+        "جدول بالمهام المكتملة",
+        "فلتر حسب التاريخ",
+        "Pagination",
+        "عرض إحصائيات (إجمالي المهام، إجمالي الشحنات)",
+        "modal لعرض تفاصيل المهمة"
+      ]
+    }
+  ],
+  "sharedComponents": [
+    "Header with User Info & Logout",
+    "Sidebar Navigation",
+    "Notifications",
+    "Loading Spinner",
+    "Toast Messages",
+    "Confirmation Dialogs"
+  ],
+  "permissions": [
+    "عرض المهام المتاحة",
+    "قبول مهام التجميع",
+    "بدء وإكمال التجميع",
+    "عرض سجل المهام الخاصة به فقط"
+  ],
+  "navigationFlow": {
+    "afterLogin": "/picker/dashboard",
+    "mainMenu": [
+      "Dashboard",
+      "Available Tasks",
+      "My Tasks",
+      "Completed Tasks"
+    ],
+    "workflow": [
+      "1. عرض المهام المتاحة",
+      "2. قبول مهمة",
+      "3. بدء التجميع (عند الوصول للمتجر)",
+      "4. إكمال التجميع (إدخال عدد الشحنات الفعلي)",
+      "5. تسليم الشحنات للمخزن"
+    ]
+  },
+  "notes": [
+    "Picker يرى المهام المتاحة والمقبولة من قبله فقط",
+    "يجب بدء المهمة قبل إكمالها",
+    "عدد الشحنات الفعلي قد يختلف عن المتوقع",
+    "بعد الإكمال، الشحنات تنتقل للمخزن",
+    "استخدام JWT Token في Header: Authorization: Bearer <token>",
+    "يفضل دعم الموقع الجغرافي للتنقل"
+  ]
+}

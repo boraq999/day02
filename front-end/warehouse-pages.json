@@ -1,0 +1,299 @@
+{
+  "role": "Warehouse Manager",
+  "roleArabic": "أمين المخزن",
+  "description": "أمين المخزن - يستلم الشحنات ويخزنها ويصرفها للتوصيل",
+  "totalPages": 5,
+  "pages": [
+    {
+      "id": 1,
+      "pageName": "Dashboard",
+      "pageNameArabic": "لوحة التحكم",
+      "route": "/warehouse/dashboard",
+      "description": "نظرة عامة على المخزن",
+      "displayContent": [
+        "عدد الشحنات الواردة (في الطريق)",
+        "عدد الشحنات في المخزن",
+        "عدد الشحنات الجاهزة للصرف",
+        "عدد الشحنات المصروفة اليوم",
+        "نسبة إشغال المخزن",
+        "إحصائيات سريعة"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/warehouse/dashboard/stats",
+          "description": "جلب إحصائيات Dashboard",
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Statistics Cards",
+        "Warehouse Occupancy Chart",
+        "Recent Activities",
+        "Quick Actions"
+      ],
+      "requirements": [
+        "عرض الإحصائيات في بطاقات ملونة",
+        "رسم بياني لنسبة إشغال المخزن",
+        "عرض آخر الأنشطة",
+        "أزرار سريعة للانتقال للشحنات الواردة"
+      ]
+    },
+    {
+      "id": 2,
+      "pageName": "Inbound Shipments",
+      "pageNameArabic": "الشحنات الواردة",
+      "route": "/warehouse/inbound",
+      "description": "الشحنات القادمة للمخزن (تم تجميعها)",
+      "displayContent": [
+        "قائمة بالشحنات الواردة",
+        "رقم البوليصة، المتجر",
+        "المستلم، المنطقة",
+        "تاريخ التجميع",
+        "الحالة (picked_up)",
+        "زر استلام"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/warehouse/inbound",
+          "description": "جلب الشحنات الواردة",
+          "queryParams": ["page", "limit", "storeId", "date"],
+          "requiredAuth": true
+        },
+        {
+          "method": "PUT",
+          "endpoint": "/api/warehouse/receive/:shipmentId",
+          "description": "استلام شحنة وتخزينها",
+          "bodyParams": {
+            "warehouseId": "integer (required)",
+            "aisle": "string (required)",
+            "shelf": "string (required)",
+            "notes": "string (optional)"
+          },
+          "requiredAuth": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/warehouses",
+          "description": "جلب قائمة المخازن",
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Inbound Shipments Table",
+        "Search Bar (by waybill)",
+        "Filter Options",
+        "Receive Shipment Modal/Form",
+        "Warehouse Selector",
+        "Aisle & Shelf Inputs",
+        "Barcode Scanner (optional)",
+        "Confirmation Dialog"
+      ],
+      "requirements": [
+        "جدول بالشحنات الواردة",
+        "بحث بواسطة رقم البوليصة",
+        "نموذج استلام مع تحديد موقع التخزين (ممر + رف)",
+        "اختيار المخزن من قائمة",
+        "دعم مسح الباركود (optional)",
+        "تأكيد قبل الاستلام",
+        "عرض رسالة نجاح بعد الاستلام",
+        "تحديث القائمة تلقائياً"
+      ]
+    },
+    {
+      "id": 3,
+      "pageName": "Inventory",
+      "pageNameArabic": "المخزون",
+      "route": "/warehouse/inventory",
+      "description": "عرض جميع الشحنات المخزنة",
+      "displayContent": [
+        "جدول بجميع الشحنات في المخزن",
+        "رقم البوليصة، المتجر، المستلم",
+        "موقع التخزين (مخزن، ممر، رف)",
+        "تاريخ الاستلام",
+        "مدة التخزين",
+        "الحالة (in_warehouse)",
+        "أزرار البحث والفلترة"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/warehouse/inventory",
+          "description": "جلب المخزون",
+          "queryParams": [
+            "page",
+            "limit",
+            "warehouseId",
+            "aisle",
+            "shelf",
+            "storeId",
+            "search"
+          ],
+          "requiredAuth": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/warehouse/inventory/:waybillNumber",
+          "description": "البحث عن شحنة في المخزن",
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Inventory Table",
+        "Search Bar (by waybill)",
+        "Filter Dropdowns (Warehouse, Aisle)",
+        "Shipment Details Modal",
+        "Storage Duration Badge",
+        "Export Button"
+      ],
+      "requirements": [
+        "جدول قابل للفرز والبحث",
+        "فلاتر حسب المخزن والممر والرف",
+        "عرض مدة التخزين (عدد الأيام)",
+        "تنبيه للشحنات المخزنة لفترة طويلة",
+        "modal لعرض تفاصيل الشحنة",
+        "إمكانية تصدير المخزون",
+        "بحث سريع بواسطة رقم البوليصة"
+      ]
+    },
+    {
+      "id": 4,
+      "pageName": "Ready for Dispatch",
+      "pageNameArabic": "جاهز للصرف",
+      "route": "/warehouse/ready",
+      "description": "الشحنات الجاهزة للصرف (تم تعيين سائق)",
+      "displayContent": [
+        "قائمة بالشحنات الجاهزة للصرف",
+        "رقم البوليصة، المتجر",
+        "السائق المعين",
+        "موقع التخزين",
+        "المنطقة",
+        "زر صرف"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/warehouse/ready",
+          "description": "جلب الشحنات الجاهزة للصرف",
+          "queryParams": ["page", "limit", "driverId", "warehouseId"],
+          "requiredAuth": true
+        },
+        {
+          "method": "PUT",
+          "endpoint": "/api/warehouse/release/:shipmentId",
+          "description": "صرف شحنة للسائق",
+          "bodyParams": {
+            "notes": "string (optional)"
+          },
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Ready Shipments Table",
+        "Search Bar",
+        "Filter by Driver",
+        "Release Button",
+        "Barcode Scanner (optional)",
+        "Confirmation Dialog",
+        "Batch Release (optional)"
+      ],
+      "requirements": [
+        "جدول بالشحنات الجاهزة",
+        "فلتر حسب السائق",
+        "زر صرف مع تأكيد",
+        "دعم مسح الباركود (optional)",
+        "إمكانية صرف عدة شحنات دفعة واحدة (optional)",
+        "عرض رسالة نجاح بعد الصرف",
+        "تحديث القائمة تلقائياً"
+      ]
+    },
+    {
+      "id": 5,
+      "pageName": "Released Shipments",
+      "pageNameArabic": "الشحنات المصروفة",
+      "route": "/warehouse/released",
+      "description": "سجل الشحنات المصروفة",
+      "displayContent": [
+        "جدول بالشحنات المصروفة",
+        "رقم البوليصة، المتجر",
+        "السائق",
+        "تاريخ الصرف",
+        "موقع التخزين السابق",
+        "الحالة الحالية"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/warehouse/released",
+          "description": "جلب الشحنات المصروفة",
+          "queryParams": [
+            "page",
+            "limit",
+            "driverId",
+            "dateFrom",
+            "dateTo",
+            "search"
+          ],
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Released Shipments Table",
+        "Date Range Picker",
+        "Filter by Driver",
+        "Search Bar",
+        "Pagination",
+        "Export Button"
+      ],
+      "requirements": [
+        "جدول بالشحنات المصروفة",
+        "فلاتر حسب السائق والتاريخ",
+        "Pagination",
+        "إمكانية تصدير البيانات",
+        "عرض الحالة الحالية للشحنة"
+      ]
+    }
+  ],
+  "sharedComponents": [
+    "Header with User Info & Logout",
+    "Sidebar Navigation",
+    "Notifications",
+    "Loading Spinner",
+    "Toast Messages",
+    "Confirmation Dialogs",
+    "Barcode Scanner Component (optional)"
+  ],
+  "permissions": [
+    "عرض الشحنات الواردة",
+    "استلام وتخزين الشحنات",
+    "عرض المخزون",
+    "صرف الشحنات للسائقين",
+    "عرض سجل الشحنات المصروفة"
+  ],
+  "navigationFlow": {
+    "afterLogin": "/warehouse/dashboard",
+    "mainMenu": [
+      "Dashboard",
+      "Inbound Shipments",
+      "Inventory",
+      "Ready for Dispatch",
+      "Released Shipments"
+    ],
+    "workflow": [
+      "1. استلام الشحنات الواردة من Picker",
+      "2. تحديد موقع التخزين (مخزن، ممر، رف)",
+      "3. تخزين الشحنة (الحالة: in_warehouse)",
+      "4. عند تعيين سائق من Dispatcher، الشحنة تصبح جاهزة للصرف",
+      "5. صرف الشحنة للسائق (الحالة: dispatched)"
+    ]
+  },
+  "notes": [
+    "جميع الشحنات تمر بالمخزن",
+    "يجب تحديد موقع تخزين لكل شحنة",
+    "نظام تتبع المواقع (Aisle + Shelf)",
+    "دعم مسح الباركود يسهل العمل",
+    "تنبيه للشحنات المخزنة لفترة طويلة (رسوم تخزين)",
+    "استخدام JWT Token في Header: Authorization: Bearer <token>"
+  ]
+}

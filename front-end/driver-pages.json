@@ -1,0 +1,340 @@
+{
+  "role": "Driver",
+  "roleArabic": "مندوب التوصيل",
+  "description": "مندوب التوصيل - يستلم الشحنات ويوصلها ويحصل المبالغ",
+  "totalPages": 6,
+  "pages": [
+    {
+      "id": 1,
+      "pageName": "Dashboard",
+      "pageNameArabic": "لوحة التحكم",
+      "route": "/driver/dashboard",
+      "description": "نظرة عامة على مهام التوصيل",
+      "displayContent": [
+        "عدد الشحنات المعينة اليوم",
+        "عدد الشحنات المسلمة",
+        "عدد الشحنات المرتجعة",
+        "عدد الشحنات المتبقية",
+        "إجمالي COD المحصل",
+        "رصيد المحفظة",
+        "حالة قائمة السير"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/driver/dashboard/stats",
+          "description": "جلب إحصائيات Dashboard",
+          "requiredAuth": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/driver/wallet",
+          "description": "جلب معلومات المحفظة",
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Statistics Cards",
+        "Today's Progress Chart",
+        "Wallet Balance Card",
+        "Quick Actions",
+        "Runsheet Status"
+      ],
+      "requirements": [
+        "عرض الإحصائيات في بطاقات ملونة",
+        "رسم بياني لتقدم اليوم",
+        "عرض رصيد المحفظة بوضوح",
+        "أزرار سريعة (قائمة السير، توريد نقدية)",
+        "عرض حالة قائمة السير (مفتوح، مغلق)"
+      ]
+    },
+    {
+      "id": 2,
+      "pageName": "Today's Runsheet",
+      "pageNameArabic": "قائمة السير اليومية",
+      "route": "/driver/runsheet",
+      "description": "قائمة الشحنات المعينة لليوم",
+      "displayContent": [
+        "معلومات قائمة السير (رقم، تاريخ)",
+        "قائمة بالشحنات",
+        "رقم البوليصة، المستلم، الهاتف",
+        "العنوان، المنطقة",
+        "مبلغ COD",
+        "الحالة (معلق، مسلم، مرتجع)",
+        "أزرار الإجراءات (توصيل، إرجاع، اتصال، موقع)"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/driver/runsheet",
+          "description": "جلب قائمة السير اليومية",
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Runsheet Header",
+        "Shipments List/Cards",
+        "Status Badges",
+        "Action Buttons",
+        "Call Button",
+        "Navigate Button (Map)",
+        "Deliver/Return Buttons"
+      ],
+      "requirements": [
+        "عرض معلومات قائمة السير في الأعلى",
+        "قائمة بالشحنات مع تمييز الحالة بالألوان",
+        "زر اتصال مباشر بالمستلم",
+        "زر فتح الموقع في تطبيق الخرائط",
+        "أزرار توصيل وإرجاع واضحة",
+        "فلتر حسب الحالة (الكل، معلق، مسلم، مرتجع)",
+        "عرض الشحنات مرتبة حسب المنطقة (optional)"
+      ]
+    },
+    {
+      "id": 3,
+      "pageName": "Deliver Shipment",
+      "pageNameArabic": "تسليم شحنة",
+      "route": "/driver/deliver/:id",
+      "description": "نموذج تسليم الشحنة",
+      "displayContent": [
+        "معلومات الشحنة (رقم البوليصة، المستلم)",
+        "مبلغ COD المطلوب",
+        "نموذج التسليم",
+        "اسم المستلم الفعلي",
+        "المبلغ المحصل",
+        "ملاحظات",
+        "صورة التوقيع (optional)",
+        "صورة الشحنة المسلمة (optional)"
+      ],
+      "apis": [
+        {
+          "method": "PUT",
+          "endpoint": "/api/driver/shipments/:id/deliver",
+          "description": "تسليم شحنة",
+          "bodyParams": {
+            "recipientName": "string (required)",
+            "codCollected": "decimal (optional, default 0)",
+            "notes": "string (optional)",
+            "signature": "file (optional)",
+            "photo": "file (optional)"
+          },
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Shipment Info Card",
+        "Deliver Form",
+        "Recipient Name Input",
+        "COD Amount Input",
+        "Notes Textarea",
+        "Signature Pad (optional)",
+        "Photo Upload (optional)",
+        "Submit Button",
+        "Confirmation Dialog"
+      ],
+      "requirements": [
+        "عرض معلومات الشحنة بوضوح",
+        "نموذج تسليم مع validation",
+        "التحقق من المبلغ المحصل (يجب أن يساوي COD)",
+        "إمكانية إضافة توقيع إلكتروني (optional)",
+        "إمكانية رفع صورة (optional)",
+        "تأكيد قبل التسليم",
+        "عرض رسالة نجاح بعد التسليم",
+        "تحديث المحفظة تلقائياً"
+      ]
+    },
+    {
+      "id": 4,
+      "pageName": "Return Shipment",
+      "pageNameArabic": "إرجاع شحنة",
+      "route": "/driver/return/:id",
+      "description": "نموذج إرجاع الشحنة (فشل التوصيل)",
+      "displayContent": [
+        "معلومات الشحنة",
+        "نموذج الإرجاع",
+        "سبب الفشل (قائمة منسدلة)",
+        "ملاحظات",
+        "صورة (optional)"
+      ],
+      "apis": [
+        {
+          "method": "PUT",
+          "endpoint": "/api/driver/shipments/:id/return",
+          "description": "إرجاع شحنة",
+          "bodyParams": {
+            "failureReason": "string (required: customer_unavailable, wrong_address, refused, postponed, other)",
+            "notes": "string (optional)",
+            "photo": "file (optional)"
+          },
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Shipment Info Card",
+        "Return Form",
+        "Failure Reason Dropdown",
+        "Notes Textarea",
+        "Photo Upload (optional)",
+        "Submit Button",
+        "Confirmation Dialog"
+      ],
+      "requirements": [
+        "عرض معلومات الشحنة",
+        "نموذج إرجاع مع validation",
+        "قائمة منسدلة بأسباب الفشل الشائعة",
+        "إمكانية إضافة ملاحظات",
+        "إمكانية رفع صورة (optional)",
+        "تأكيد قبل الإرجاع",
+        "عرض رسالة نجاح بعد الإرجاع"
+      ]
+    },
+    {
+      "id": 5,
+      "pageName": "Wallet",
+      "pageNameArabic": "المحفظة",
+      "route": "/driver/wallet",
+      "description": "عرض المحفظة المالية",
+      "displayContent": [
+        "الرصيد المتاح",
+        "الرصيد المعلق (COD محصل لم يورد)",
+        "إجمالي الأرباح",
+        "إجمالي التوريدات",
+        "قائمة المعاملات",
+        "زر توريد نقدية"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/driver/wallet",
+          "description": "جلب معلومات المحفظة",
+          "requiredAuth": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/driver/wallet/transactions",
+          "description": "جلب المعاملات",
+          "queryParams": ["page", "limit", "type", "dateFrom", "dateTo"],
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Wallet Summary Cards",
+        "Balance Display",
+        "Remit Cash Button",
+        "Transactions Table",
+        "Filter Options",
+        "Transaction Type Badges"
+      ],
+      "requirements": [
+        "عرض الرصيد في بطاقات كبيرة",
+        "تنبيه إذا كان هناك رصيد معلق (يجب التوريد)",
+        "زر توريد نقدية واضح",
+        "جدول المعاملات قابل للفرز والفلترة",
+        "عرض نوع المعاملة بألوان مميزة",
+        "Pagination للمعاملات"
+      ]
+    },
+    {
+      "id": 6,
+      "pageName": "Remit Cash",
+      "pageNameArabic": "توريد نقدية",
+      "route": "/driver/remit",
+      "description": "توريد النقدية المحصلة",
+      "displayContent": [
+        "الرصيد المعلق (COD محصل)",
+        "نموذج التوريد",
+        "المبلغ المورد",
+        "قائمة السير المرتبطة",
+        "ملاحظات",
+        "صورة الإيصال (optional)"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "endpoint": "/api/driver/remittance",
+          "description": "توريد نقدية",
+          "bodyParams": {
+            "totalAmount": "decimal (required, min 0)",
+            "runsheetId": "integer (optional)",
+            "notes": "string (optional)",
+            "receipt": "file (optional)"
+          },
+          "requiredAuth": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/driver/remittances",
+          "description": "جلب سجل التوريدات",
+          "queryParams": ["page", "limit"],
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Pending Balance Card",
+        "Remit Form",
+        "Amount Input",
+        "Runsheet Selector",
+        "Notes Textarea",
+        "Receipt Upload (optional)",
+        "Submit Button",
+        "Remittances History Table"
+      ],
+      "requirements": [
+        "عرض الرصيد المعلق بوضوح",
+        "نموذج توريد مع validation",
+        "التحقق من المبلغ (يجب أن يكون <= الرصيد المعلق)",
+        "إمكانية ربط التوريد بقائمة سير",
+        "إمكانية رفع صورة الإيصال (optional)",
+        "تأكيد قبل التوريد",
+        "عرض رسالة نجاح بعد التوريد",
+        "تحديث المحفظة تلقائياً",
+        "عرض سجل التوريدات السابقة"
+      ]
+    }
+  ],
+  "sharedComponents": [
+    "Header with User Info & Logout",
+    "Sidebar Navigation",
+    "Notifications",
+    "Loading Spinner",
+    "Toast Messages",
+    "Confirmation Dialogs",
+    "Map Integration",
+    "Phone Call Integration",
+    "Camera/Photo Upload"
+  ],
+  "permissions": [
+    "عرض قائمة السير اليومية",
+    "تسليم الشحنات",
+    "إرجاع الشحنات",
+    "تحصيل المبالغ (COD)",
+    "توريد النقدية",
+    "عرض المحفظة الخاصة به فقط"
+  ],
+  "navigationFlow": {
+    "afterLogin": "/driver/dashboard",
+    "mainMenu": [
+      "Dashboard",
+      "Today's Runsheet",
+      "Wallet",
+      "Remit Cash"
+    ],
+    "workflow": [
+      "1. عرض قائمة السير اليومية",
+      "2. الانتقال لموقع المستلم",
+      "3. تسليم الشحنة وتحصيل COD (أو إرجاعها)",
+      "4. تكرار العملية لجميع الشحنات",
+      "5. توريد النقدية المحصلة في نهاية اليوم"
+    ]
+  },
+  "notes": [
+    "Driver يرى قائمة السير الخاصة به فقط",
+    "يجب تحصيل COD عند التسليم",
+    "الرصيد المعلق = COD المحصل ولم يورد بعد",
+    "يجب توريد النقدية بشكل دوري",
+    "دعم الموقع الجغرافي مهم للتنقل",
+    "دعم الاتصال المباشر بالمستلم",
+    "إمكانية رفع الصور تزيد من الشفافية",
+    "استخدام JWT Token في Header: Authorization: Bearer <token>"
+  ]
+}

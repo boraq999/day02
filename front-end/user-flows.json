@@ -1,0 +1,650 @@
+{
+  "projectName": "نظام توصيل الطلبات B2B",
+  "description": "سيناريوهات الاستخدام الكاملة لجميع العمليات في النظام من البداية للنهاية",
+  "totalFlows": 8,
+  "flows": [
+    {
+      "id": 1,
+      "flowName": "Complete Shipment Lifecycle",
+      "flowNameArabic": "دورة حياة الشحنة الكاملة",
+      "description": "المسار الكامل للشحنة من الإنشاء حتى التسليم",
+      "steps": [
+        {
+          "step": 1,
+          "actor": "Store",
+          "action": "إنشاء شحنة جديدة",
+          "page": "Create Shipment",
+          "api": "POST /api/store/shipments",
+          "shipmentStatus": "created",
+          "details": "المتجر يدخل معلومات المستلم والعنوان ومبلغ COD"
+        },
+        {
+          "step": 2,
+          "actor": "Store",
+          "action": "طلب تجميع",
+          "page": "Pickups",
+          "api": "POST /api/store/pickup",
+          "shipmentStatus": "pickup_requested",
+          "details": "المتجر يطلب تجميع الشحنات (مجدول أو مستعجل)"
+        },
+        {
+          "step": 3,
+          "actor": "Admin/System",
+          "action": "تعيين مندوب تجميع",
+          "page": "N/A (Auto or Manual)",
+          "api": "Internal Assignment",
+          "shipmentStatus": "pickup_assigned",
+          "details": "النظام أو الأدمن يعين مندوب تجميع للمهمة"
+        },
+        {
+          "step": 4,
+          "actor": "Picker",
+          "action": "قبول مهمة التجميع",
+          "page": "Available Tasks",
+          "api": "PUT /api/picker/tasks/:id/accept",
+          "shipmentStatus": "pickup_assigned",
+          "details": "مندوب التجميع يقبل المهمة"
+        },
+        {
+          "step": 5,
+          "actor": "Picker",
+          "action": "بدء التجميع",
+          "page": "My Tasks",
+          "api": "PUT /api/picker/tasks/:id/start",
+          "shipmentStatus": "pickup_assigned",
+          "details": "مندوب التجميع يبدأ التجميع عند الوصول للمتجر"
+        },
+        {
+          "step": 6,
+          "actor": "Picker",
+          "action": "إكمال التجميع",
+          "page": "My Tasks",
+          "api": "PUT /api/picker/tasks/:id/complete",
+          "shipmentStatus": "picked_up",
+          "details": "مندوب التجميع يكمل التجميع ويدخل عدد الشحنات الفعلي"
+        },
+        {
+          "step": 7,
+          "actor": "Warehouse Manager",
+          "action": "استلام الشحنة في المخزن",
+          "page": "Inbound Shipments",
+          "api": "PUT /api/warehouse/receive/:shipmentId",
+          "shipmentStatus": "in_warehouse",
+          "details": "أمين المخزن يستلم الشحنة ويحدد موقع التخزين (ممر + رف)"
+        },
+        {
+          "step": 8,
+          "actor": "Dispatcher",
+          "action": "تعيين الشحنة لسائق",
+          "page": "Ready Shipments",
+          "api": "POST /api/dispatcher/assign",
+          "shipmentStatus": "dispatched",
+          "details": "مدير التوصيل يعين الشحنة لسائق"
+        },
+        {
+          "step": 9,
+          "actor": "Dispatcher",
+          "action": "إنشاء قائمة سير",
+          "page": "Runsheets",
+          "api": "POST /api/dispatcher/runsheets",
+          "shipmentStatus": "dispatched",
+          "details": "مدير التوصيل ينشئ قائمة سير للسائق تحتوي على الشحنات"
+        },
+        {
+          "step": 10,
+          "actor": "Warehouse Manager",
+          "action": "صرف الشحنة للسائق",
+          "page": "Ready for Dispatch",
+          "api": "PUT /api/warehouse/release/:shipmentId",
+          "shipmentStatus": "out_for_delivery",
+          "details": "أمين المخزن يصرف الشحنة للسائق"
+        },
+        {
+          "step": 11,
+          "actor": "Driver",
+          "action": "عرض قائمة السير",
+          "page": "Today's Runsheet",
+          "api": "GET /api/driver/runsheet",
+          "shipmentStatus": "out_for_delivery",
+          "details": "السائق يعرض قائمة الشحنات المعينة له"
+        },
+        {
+          "step": 12,
+          "actor": "Driver",
+          "action": "تسليم الشحنة",
+          "page": "Deliver Shipment",
+          "api": "PUT /api/driver/shipments/:id/deliver",
+          "shipmentStatus": "delivered",
+          "details": "السائق يسلم الشحنة ويحصل مبلغ COD"
+        },
+        {
+          "step": 13,
+          "actor": "Driver",
+          "action": "توريد النقدية",
+          "page": "Remit Cash",
+          "api": "POST /api/driver/remittance",
+          "shipmentStatus": "delivered",
+          "details": "السائق يورد النقدية المحصلة"
+        },
+        {
+          "step": 14,
+          "actor": "System",
+          "action": "إنشاء تسوية للمتجر",
+          "page": "N/A (Auto)",
+          "api": "Internal Process",
+          "shipmentStatus": "delivered",
+          "details": "النظام ينشئ تسوية دورية للمتجر (COD - الرسوم)"
+        },
+        {
+          "step": 15,
+          "actor": "Admin",
+          "action": "اعتماد التسوية",
+          "page": "Settlements",
+          "api": "PUT /api/admin/settlements/:id/approve",
+          "shipmentStatus": "delivered",
+          "details": "الأدمن يعتمد التسوية"
+        },
+        {
+          "step": 16,
+          "actor": "Store",
+          "action": "عرض التسوية المعتمدة",
+          "page": "Settlements",
+          "api": "GET /api/store/settlements",
+          "shipmentStatus": "delivered",
+          "details": "المتجر يعرض التسوية المعتمدة والجاهزة للدفع"
+        }
+      ],
+      "involvedRoles": ["Store", "Picker", "Warehouse Manager", "Dispatcher", "Driver", "Admin"],
+      "duration": "2-5 أيام (حسب نوع الشحنة والمنطقة)",
+      "notes": [
+        "هذا هو المسار الطبيعي للشحنة",
+        "جميع الشحنات تمر بالمخزن",
+        "COD يحصل عند التسليم",
+        "التسويات تتم بشكل دوري (أسبوعي أو شهري)"
+      ]
+    },
+    {
+      "id": 2,
+      "flowName": "Failed Delivery - Return Flow",
+      "flowNameArabic": "فشل التوصيل - مسار الإرجاع",
+      "description": "ماذا يحدث عندما يفشل توصيل الشحنة",
+      "steps": [
+        {
+          "step": 1,
+          "actor": "Driver",
+          "action": "محاولة التوصيل",
+          "page": "Today's Runsheet",
+          "api": "N/A",
+          "shipmentStatus": "out_for_delivery",
+          "details": "السائق يحاول توصيل الشحنة"
+        },
+        {
+          "step": 2,
+          "actor": "Driver",
+          "action": "فشل التوصيل - إرجاع الشحنة",
+          "page": "Return Shipment",
+          "api": "PUT /api/driver/shipments/:id/return",
+          "shipmentStatus": "return_requested",
+          "details": "السائق يسجل سبب الفشل (عميل غير متاح، عنوان خاطئ، رفض الاستلام، إلخ)"
+        },
+        {
+          "step": 3,
+          "actor": "System",
+          "action": "تحديث حالة الشحنة",
+          "page": "N/A",
+          "api": "Internal",
+          "shipmentStatus": "returning",
+          "details": "النظام يحدث الحالة إلى returning"
+        },
+        {
+          "step": 4,
+          "actor": "Warehouse Manager",
+          "action": "استلام الشحنة المرتجعة",
+          "page": "Inbound Shipments",
+          "api": "PUT /api/warehouse/receive/:shipmentId",
+          "shipmentStatus": "in_warehouse",
+          "details": "أمين المخزن يستلم الشحنة المرتجعة"
+        },
+        {
+          "step": 5,
+          "actor": "Admin/Dispatcher",
+          "action": "قرار: إعادة المحاولة أو الإرجاع للمتجر",
+          "page": "All Shipments / Ready Shipments",
+          "api": "POST /api/dispatcher/assign (للمحاولة مرة أخرى)",
+          "shipmentStatus": "dispatched أو returned_to_store",
+          "details": "إما إعادة تعيين لسائق آخر أو إرجاع للمتجر"
+        },
+        {
+          "step": 6,
+          "actor": "Store",
+          "action": "استلام الشحنة المرتجعة",
+          "page": "My Shipments",
+          "api": "GET /api/store/shipments",
+          "shipmentStatus": "returned_to_store",
+          "details": "المتجر يرى الشحنة المرتجعة مع سبب الفشل"
+        },
+        {
+          "step": 7,
+          "actor": "System",
+          "action": "خصم رسوم الإرجاع",
+          "page": "N/A",
+          "api": "Internal",
+          "shipmentStatus": "returned_to_store",
+          "details": "النظام يخصم رسوم الإرجاع من محفظة المتجر"
+        }
+      ],
+      "involvedRoles": ["Driver", "Warehouse Manager", "Dispatcher", "Store", "Admin"],
+      "duration": "1-3 أيام",
+      "notes": [
+        "رسوم الإرجاع تطبق على المتجر",
+        "يمكن إعادة المحاولة قبل الإرجاع النهائي",
+        "المتجر يرى سبب فشل التوصيل"
+      ]
+    },
+    {
+      "id": 3,
+      "flowName": "Pickup Request Flow",
+      "flowNameArabic": "مسار طلب التجميع",
+      "description": "كيف يتم طلب وتنفيذ التجميع من المتجر",
+      "steps": [
+        {
+          "step": 1,
+          "actor": "Store",
+          "action": "إنشاء شحنات",
+          "page": "Create Shipment",
+          "api": "POST /api/store/shipments",
+          "shipmentStatus": "created",
+          "details": "المتجر ينشئ عدة شحنات"
+        },
+        {
+          "step": 2,
+          "actor": "Store",
+          "action": "طلب تجميع",
+          "page": "Pickups",
+          "api": "POST /api/store/pickup",
+          "shipmentStatus": "pickup_requested",
+          "details": "المتجر يطلب تجميع ويحدد النوع (مجدول/مستعجل) والتاريخ وعدد الشحنات المتوقع"
+        },
+        {
+          "step": 3,
+          "actor": "Admin/System",
+          "action": "تعيين مندوب تجميع",
+          "page": "N/A",
+          "api": "Internal",
+          "shipmentStatus": "pickup_assigned",
+          "details": "النظام يعين مندوب تجميع متاح"
+        },
+        {
+          "step": 4,
+          "actor": "Picker",
+          "action": "عرض المهام المتاحة",
+          "page": "Available Tasks",
+          "api": "GET /api/picker/tasks",
+          "shipmentStatus": "pickup_assigned",
+          "details": "مندوب التجميع يرى المهمة المعينة له"
+        },
+        {
+          "step": 5,
+          "actor": "Picker",
+          "action": "قبول المهمة",
+          "page": "Available Tasks",
+          "api": "PUT /api/picker/tasks/:id/accept",
+          "shipmentStatus": "pickup_assigned",
+          "details": "مندوب التجميع يقبل المهمة"
+        },
+        {
+          "step": 6,
+          "actor": "Picker",
+          "action": "الذهاب للمتجر",
+          "page": "My Tasks",
+          "api": "N/A",
+          "shipmentStatus": "pickup_assigned",
+          "details": "مندوب التجميع يستخدم الموقع للوصول للمتجر"
+        },
+        {
+          "step": 7,
+          "actor": "Picker",
+          "action": "بدء التجميع",
+          "page": "My Tasks",
+          "api": "PUT /api/picker/tasks/:id/start",
+          "shipmentStatus": "pickup_assigned",
+          "details": "مندوب التجميع يبدأ التجميع عند الوصول"
+        },
+        {
+          "step": 8,
+          "actor": "Picker",
+          "action": "استلام الشحنات من المتجر",
+          "page": "My Tasks",
+          "api": "N/A",
+          "shipmentStatus": "pickup_assigned",
+          "details": "مندوب التجميع يستلم الشحنات فعلياً"
+        },
+        {
+          "step": 9,
+          "actor": "Picker",
+          "action": "إكمال التجميع",
+          "page": "My Tasks",
+          "api": "PUT /api/picker/tasks/:id/complete",
+          "shipmentStatus": "picked_up",
+          "details": "مندوب التجميع يدخل عدد الشحنات الفعلي ويكمل المهمة"
+        },
+        {
+          "step": 10,
+          "actor": "Picker",
+          "action": "نقل الشحنات للمخزن",
+          "page": "N/A",
+          "api": "N/A",
+          "shipmentStatus": "picked_up",
+          "details": "مندوب التجميع ينقل الشحنات للمخزن"
+        },
+        {
+          "step": 11,
+          "actor": "Store",
+          "action": "تأكيد التجميع",
+          "page": "Pickups",
+          "api": "GET /api/store/pickups",
+          "shipmentStatus": "picked_up",
+          "details": "المتجر يرى أن التجميع تم بنجاح"
+        }
+      ],
+      "involvedRoles": ["Store", "Picker", "Admin"],
+      "duration": "نفس اليوم أو اليوم التالي",
+      "notes": [
+        "التجميع المستعجل يتم في نفس اليوم",
+        "التجميع المجدول يتم في التاريخ المحدد",
+        "عدد الشحنات الفعلي قد يختلف عن المتوقع",
+        "رسوم التجميع تطبق حسب الاشتراك"
+      ]
+    },
+    {
+      "id": 4,
+      "flowName": "Exchange Request Flow",
+      "flowNameArabic": "مسار طلب الاستبدال",
+      "description": "كيف يتم طلب وتنفيذ استبدال شحنة",
+      "steps": [
+        {
+          "step": 1,
+          "actor": "Store",
+          "action": "طلب استبدال",
+          "page": "Exchanges",
+          "api": "POST /api/store/exchanges",
+          "shipmentStatus": "delivered (الشحنة الأصلية)",
+          "details": "المتجر يطلب استبدال شحنة مسلمة ويحدد السبب"
+        },
+        {
+          "step": 2,
+          "actor": "Admin",
+          "action": "مراجعة واعتماد الطلب",
+          "page": "Exchanges Management",
+          "api": "PUT /api/admin/exchanges/:id/approve",
+          "shipmentStatus": "N/A",
+          "details": "الأدمن يراجع الطلب ويعتمده أو يرفضه"
+        },
+        {
+          "step": 3,
+          "actor": "Store",
+          "action": "إنشاء شحنة استبدال جديدة",
+          "page": "Create Shipment",
+          "api": "POST /api/store/shipments",
+          "shipmentStatus": "created",
+          "details": "المتجر ينشئ شحنة جديدة (نوع: exchange)"
+        },
+        {
+          "step": 4,
+          "actor": "Store",
+          "action": "طلب تجميع للاستبدال",
+          "page": "Pickups",
+          "api": "POST /api/store/pickup",
+          "shipmentStatus": "pickup_requested",
+          "details": "المتجر يطلب تجميع الشحنة الجديدة"
+        },
+        {
+          "step": 5,
+          "actor": "System",
+          "action": "تنفيذ دورة الشحنة العادية",
+          "page": "N/A",
+          "api": "N/A",
+          "shipmentStatus": "متعدد",
+          "details": "الشحنة الجديدة تمر بنفس دورة الحياة العادية"
+        },
+        {
+          "step": 6,
+          "actor": "Driver",
+          "action": "استلام الشحنة القديمة وتسليم الجديدة",
+          "page": "Deliver Shipment",
+          "api": "PUT /api/driver/shipments/:id/deliver",
+          "shipmentStatus": "delivered",
+          "details": "السائق يستلم الشحنة القديمة من العميل ويسلم الجديدة"
+        },
+        {
+          "step": 7,
+          "actor": "System",
+          "action": "تحديث حالة الاستبدال",
+          "page": "N/A",
+          "api": "Internal",
+          "shipmentStatus": "delivered",
+          "details": "النظام يحدث حالة الاستبدال إلى مكتمل"
+        }
+      ],
+      "involvedRoles": ["Store", "Admin", "Picker", "Warehouse Manager", "Dispatcher", "Driver"],
+      "duration": "3-7 أيام",
+      "notes": [
+        "الاستبدال يحتاج موافقة الأدمن",
+        "رسوم الاستبدال قد تطبق",
+        "الشحنة القديمة ترجع للمتجر",
+        "الشحنة الجديدة تمر بدورة حياة كاملة"
+      ]
+    },
+    {
+      "id": 5,
+      "flowName": "Financial Settlement Flow",
+      "flowNameArabic": "مسار التسوية المالية",
+      "description": "كيف تتم التسويات المالية للمتاجر",
+      "steps": [
+        {
+          "step": 1,
+          "actor": "System",
+          "action": "تجميع الشحنات المسلمة",
+          "page": "N/A",
+          "api": "Internal",
+          "shipmentStatus": "delivered",
+          "details": "النظام يجمع جميع الشحنات المسلمة في فترة معينة"
+        },
+        {
+          "step": 2,
+          "actor": "System",
+          "action": "حساب التسوية",
+          "page": "N/A",
+          "api": "Internal",
+          "shipmentStatus": "delivered",
+          "details": "النظام يحسب: إجمالي COD - إجمالي الرسوم = صافي المبلغ"
+        },
+        {
+          "step": 3,
+          "actor": "System",
+          "action": "إنشاء تسوية",
+          "page": "N/A",
+          "api": "Internal (Auto Create Settlement)",
+          "shipmentStatus": "delivered",
+          "details": "النظام ينشئ تسوية بحالة pending"
+        },
+        {
+          "step": 4,
+          "actor": "Store",
+          "action": "عرض التسوية المعلقة",
+          "page": "Settlements",
+          "api": "GET /api/store/settlements",
+          "shipmentStatus": "delivered",
+          "details": "المتجر يرى التسوية المعلقة مع التفاصيل"
+        },
+        {
+          "step": 5,
+          "actor": "Admin",
+          "action": "مراجعة التسوية",
+          "page": "Settlements",
+          "api": "GET /api/admin/settlements",
+          "shipmentStatus": "delivered",
+          "details": "الأدمن يراجع التسوية والشحنات المشمولة"
+        },
+        {
+          "step": 6,
+          "actor": "Admin",
+          "action": "اعتماد التسوية",
+          "page": "Settlements",
+          "api": "PUT /api/admin/settlements/:id/approve",
+          "shipmentStatus": "delivered",
+          "details": "الأدمن يعتمد التسوية (الحالة: approved)"
+        },
+        {
+          "step": 7,
+          "actor": "System",
+          "action": "تحديث المحفظة",
+          "page": "N/A",
+          "api": "Internal",
+          "shipmentStatus": "delivered",
+          "details": "النظام يحدث محفظة المتجر (الرصيد المتاح يزيد)"
+        },
+        {
+          "step": 8,
+          "actor": "Store",
+          "action": "عرض التسوية المعتمدة",
+          "page": "Settlements",
+          "api": "GET /api/store/settlements",
+          "shipmentStatus": "delivered",
+          "details": "المتجر يرى التسوية المعتمدة"
+        },
+        {
+          "step": 9,
+          "actor": "Admin/Finance",
+          "action": "الدفع للمتجر",
+          "page": "External Process",
+          "api": "N/A",
+          "shipmentStatus": "delivered",
+          "details": "عملية الدفع الفعلية (تحويل بنكي، نقدي، إلخ)"
+        },
+        {
+          "step": 10,
+          "actor": "Admin",
+          "action": "تحديث حالة التسوية",
+          "page": "Settlements",
+          "api": "PUT /api/admin/settlements/:id/mark-paid",
+          "shipmentStatus": "delivered",
+          "details": "الأدمن يحدث الحالة إلى paid بعد الدفع"
+        }
+      ],
+      "involvedRoles": ["System", "Store", "Admin"],
+      "duration": "أسبوعي أو شهري (حسب السياسة)",
+      "notes": [
+        "التسويات تتم بشكل دوري",
+        "صافي المبلغ = COD المحصل - جميع الرسوم",
+        "الرسوم تشمل: توصيل، استعجال، إرجاع، تخزين",
+        "خصم الاشتراك يطبق على الرسوم",
+        "المتجر يرى تفاصيل كل شحنة في التسوية"
+      ]
+    },
+    {
+      "id": 6,
+      "flowName": "Driver Cash Remittance Flow",
+      "flowNameArabic": "مسار توريد النقدية للسائق",
+      "description": "كيف يورد السائق النقدية المحصلة",
+      "steps": [
+        {
+          "step": 1,
+          "actor": "Driver",
+          "action": "تسليم شحنات وتحصيل COD",
+          "page": "Deliver Shipment",
+          "api": "PUT /api/driver/shipments/:id/deliver",
+          "shipmentStatus": "delivered",
+          "details": "السائق يسلم عدة شحنات ويحصل مبالغ COD"
+        },
+        {
+          "step": 2,
+          "actor": "System",
+          "action": "تحديث محفظة السائق",
+          "page": "N/A",
+          "api": "Internal",
+          "shipmentStatus": "delivered",
+          "details": "النظام يضيف COD المحصل للرصيد المعلق"
+        },
+        {
+          "step": 3,
+          "actor": "Driver",
+          "action": "عرض المحفظة",
+          "page": "Wallet",
+          "api": "GET /api/driver/wallet",
+          "shipmentStatus": "delivered",
+          "details": "السائق يرى الرصيد المعلق (يجب توريده)"
+        },
+        {
+          "step": 4,
+          "actor": "Driver",
+          "action": "توريد النقدية",
+          "page": "Remit Cash",
+          "api": "POST /api/driver/remittance",
+          "shipmentStatus": "delivered",
+          "details": "السائق يورد النقدية ويدخل المبلغ"
+        },
+        {
+          "step": 5,
+          "actor": "System",
+          "action": "تحديث المحفظة",
+          "page": "N/A",
+          "api": "Internal",
+          "shipmentStatus": "delivered",
+          "details": "النظام ينقل المبلغ من المعلق إلى المورد"
+        },
+        {
+          "step": 6,
+          "actor": "Admin/Finance",
+          "action": "تأكيد استلام النقدية",
+          "page": "Remittances Management",
+          "api": "PUT /api/admin/remittances/:id/confirm",
+          "shipmentStatus": "delivered",
+          "details": "الأدمن يؤكد استلام النقدية فعلياً"
+        },
+        {
+          "step": 7,
+          "actor": "System",
+          "action": "حساب عمولة السائق",
+          "page": "N/A",
+          "api": "Internal",
+          "shipmentStatus": "delivered",
+          "details": "النظام يحسب عمولة السائق ويضيفها للرصيد المتاح"
+        }
+      ],
+      "involvedRoles": ["Driver", "Admin", "System"],
+      "duration": "يومي أو أسبوعي",
+      "notes": [
+        "السائق يجب أن يورد النقدية بشكل دوري",
+        "الرصيد المعلق = COD محصل لم يورد",
+        "عمولة السائق تحسب من رسوم التوصيل",
+        "التوريد يرتبط بقائمة السير"
+      ]
+    },
+    {
+      "id": 7,
+      "flowName": "Store Subscription Flow",
+      "flowNameArabic": "مسار اشتراك المتجر",
+      "description": "كيف يتم تفعيل وإدارة اشتراك المتجر",
+      "steps": [
+        {
+          "step": 1,
+          "actor": "Admin",
+          "action": "إنشاء خطة اشتراك",
+          "page": "Subscription Plans",
+          "api": "POST /api/admin/subscription-plans",
+          "shipmentStatus": "N/A",
+          "details": "الأدمن ينشئ خطة اشتراك (رسوم، شحنات مجانية، خصم)"
+        },
+        {
+          "step": 2,
+          "actor": "Admin",
+          "action": "إنشاء متجر",
+          "page": "Stores Management",
+          "api": "POST /api/admin/stores",
+          "shipmentStatus": "N/A",
+          "details": "الأدمن ينشئ متجر جديد"
+        },
+        {
+          "step": 3,
+          "actor": "Admin

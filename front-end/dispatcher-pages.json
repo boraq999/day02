@@ -1,0 +1,341 @@
+{
+  "role": "Dispatcher",
+  "roleArabic": "مدير التوصيل",
+  "description": "مدير التوصيل - يوزع الشحنات على السائقين وينشئ قوائم السير",
+  "totalPages": 6,
+  "pages": [
+    {
+      "id": 1,
+      "pageName": "Dashboard",
+      "pageNameArabic": "لوحة التحكم",
+      "route": "/dispatcher/dashboard",
+      "description": "نظرة عامة على عمليات التوصيل",
+      "displayContent": [
+        "عدد الشحنات الجاهزة للتوزيع",
+        "عدد الشحنات قيد التوصيل",
+        "عدد السائقين النشطين",
+        "عدد قوائم السير المفتوحة",
+        "إحصائيات التوصيل اليومية",
+        "أداء السائقين"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/dispatcher/dashboard/stats",
+          "description": "جلب إحصائيات Dashboard",
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Statistics Cards",
+        "Active Drivers List",
+        "Delivery Performance Chart",
+        "Open Runsheets Summary",
+        "Quick Actions"
+      ],
+      "requirements": [
+        "عرض الإحصائيات في بطاقات ملونة",
+        "قائمة بالسائقين النشطين وعدد شحناتهم",
+        "رسم بياني لأداء التوصيل",
+        "عرض قوائم السير المفتوحة",
+        "أزرار سريعة للانتقال للشحنات الجاهزة"
+      ]
+    },
+    {
+      "id": 2,
+      "pageName": "Ready Shipments",
+      "pageNameArabic": "الشحنات الجاهزة",
+      "route": "/dispatcher/ready",
+      "description": "الشحنات الجاهزة للتوزيع على السائقين",
+      "displayContent": [
+        "جدول بالشحنات الجاهزة",
+        "رقم البوليصة، المتجر، المستلم",
+        "المنطقة، العنوان",
+        "مبلغ COD، رسوم التوصيل",
+        "النوع (عادي، مستعجل)",
+        "أزرار الإجراءات (تعيين سائق، تعديل رسوم)"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/dispatcher/ready",
+          "description": "جلب الشحنات الجاهزة",
+          "queryParams": ["page", "limit", "zoneId", "type", "search"],
+          "requiredAuth": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/dispatcher/drivers",
+          "description": "جلب قائمة السائقين المتاحين",
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Ready Shipments Table",
+        "Search Bar",
+        "Filter Dropdowns (Zone, Type)",
+        "Assign Driver Modal",
+        "Driver Selector",
+        "Bulk Selection (optional)",
+        "Map View (optional)"
+      ],
+      "requirements": [
+        "جدول قابل للفرز والبحث",
+        "فلاتر حسب المنطقة والنوع",
+        "إمكانية تحديد عدة شحنات (bulk selection)",
+        "نموذج تعيين سائق مع قائمة السائقين المتاحين",
+        "عرض عدد الشحنات الحالية لكل سائق",
+        "إمكانية عرض الشحنات على الخريطة (optional)",
+        "تحديث القائمة بعد التعيين"
+      ]
+    },
+    {
+      "id": 3,
+      "pageName": "Assign Shipments",
+      "pageNameArabic": "تعيين الشحنات",
+      "route": "/dispatcher/assign",
+      "description": "تعيين الشحنات للسائقين",
+      "displayContent": [
+        "قائمة الشحنات المحددة",
+        "قائمة السائقين المتاحين",
+        "عدد الشحنات الحالية لكل سائق",
+        "المناطق المغطاة",
+        "نموذج التعيين"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "endpoint": "/api/dispatcher/assign",
+          "description": "تعيين شحنة لسائق",
+          "bodyParams": {
+            "shipmentId": "integer (required)",
+            "driverId": "integer (required)"
+          },
+          "requiredAuth": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/dispatcher/assign-bulk",
+          "description": "تعيين عدة شحنات لسائق",
+          "bodyParams": {
+            "shipmentIds": "array (required)",
+            "driverId": "integer (required)"
+          },
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Shipments List",
+        "Drivers List with Stats",
+        "Assign Form",
+        "Confirmation Dialog",
+        "Success Message"
+      ],
+      "requirements": [
+        "عرض الشحنات المحددة",
+        "عرض السائقين مع إحصائياتهم",
+        "نموذج تعيين واضح",
+        "دعم التعيين الفردي والجماعي",
+        "تأكيد قبل التعيين",
+        "عرض رسالة نجاح بعد التعيين"
+      ]
+    },
+    {
+      "id": 4,
+      "pageName": "Update Fees",
+      "pageNameArabic": "تعديل الرسوم",
+      "route": "/dispatcher/fees",
+      "description": "تعديل رسوم التوصيل للشحنات",
+      "displayContent": [
+        "جدول بالشحنات",
+        "رقم البوليصة، المتجر",
+        "المنطقة، النوع",
+        "رسوم التوصيل الحالية",
+        "زر تعديل الرسوم"
+      ],
+      "apis": [
+        {
+          "method": "PUT",
+          "endpoint": "/api/dispatcher/fee/:shipmentId",
+          "description": "تعديل رسوم التوصيل",
+          "bodyParams": {
+            "deliveryFee": "decimal (required, min 0)",
+            "reason": "string (optional)"
+          },
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Shipments Table",
+        "Search Bar",
+        "Update Fee Modal/Form",
+        "Fee Input",
+        "Reason Textarea",
+        "Confirmation Dialog"
+      ],
+      "requirements": [
+        "جدول بالشحنات",
+        "بحث بواسطة رقم البوليصة",
+        "نموذج تعديل الرسوم مع validation",
+        "إمكانية إضافة سبب التعديل",
+        "تأكيد قبل التعديل",
+        "عرض رسالة نجاح بعد التعديل"
+      ]
+    },
+    {
+      "id": 5,
+      "pageName": "Runsheets",
+      "pageNameArabic": "قوائم السير",
+      "route": "/dispatcher/runsheets",
+      "description": "إدارة قوائم السير للسائقين",
+      "displayContent": [
+        "قائمة بقوائم السير",
+        "رقم القائمة، السائق",
+        "التاريخ",
+        "عدد الشحنات",
+        "الحالة (مفتوح، جاري، مغلق)",
+        "أزرار الإجراءات (عرض، إغلاق)"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/dispatcher/runsheets",
+          "description": "جلب قوائم السير",
+          "queryParams": ["page", "limit", "status", "driverId", "date"],
+          "requiredAuth": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/dispatcher/runsheets",
+          "description": "إنشاء قائمة سير",
+          "bodyParams": {
+            "driverId": "integer (required)",
+            "shipmentIds": "array (required, min 1)",
+            "date": "date (optional, default today)"
+          },
+          "requiredAuth": true
+        },
+        {
+          "method": "PUT",
+          "endpoint": "/api/dispatcher/runsheets/:id/close",
+          "description": "إغلاق قائمة سير",
+          "requiredAuth": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/dispatcher/runsheets/:id/details",
+          "description": "جلب تفاصيل قائمة سير",
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Runsheets Table",
+        "Create Runsheet Button",
+        "Create Runsheet Modal/Form",
+        "Driver Selector",
+        "Shipments Multi-Select",
+        "Status Badges",
+        "Runsheet Details Modal",
+        "Close Confirmation Dialog"
+      ],
+      "requirements": [
+        "جدول بقوائم السير",
+        "فلاتر حسب الحالة والسائق والتاريخ",
+        "نموذج إنشاء قائمة سير مع اختيار السائق والشحنات",
+        "عرض الحالة بألوان مميزة",
+        "modal لعرض تفاصيل قائمة السير (الشحنات)",
+        "زر إغلاق قائمة السير مع تأكيد",
+        "عرض إحصائيات القائمة (مسلم، مرتجع، معلق)"
+      ]
+    },
+    {
+      "id": 6,
+      "pageName": "Drivers Management",
+      "pageNameArabic": "إدارة السائقين",
+      "route": "/dispatcher/drivers",
+      "description": "عرض ومراقبة السائقين",
+      "displayContent": [
+        "قائمة بالسائقين",
+        "الاسم، الهاتف",
+        "الحالة (نشط، غير نشط)",
+        "عدد الشحنات الحالية",
+        "عدد الشحنات المسلمة اليوم",
+        "الأداء (نسبة النجاح)",
+        "رصيد المحفظة"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/dispatcher/drivers",
+          "description": "جلب قائمة السائقين",
+          "queryParams": ["status", "sortBy"],
+          "requiredAuth": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/dispatcher/drivers/:id/stats",
+          "description": "جلب إحصائيات سائق",
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Drivers Table/Cards",
+        "Filter by Status",
+        "Driver Details Modal",
+        "Performance Chart",
+        "Statistics Summary"
+      ],
+      "requirements": [
+        "عرض السائقين في جدول أو بطاقات",
+        "فلتر حسب الحالة",
+        "عرض الأداء بألوان مميزة",
+        "modal لعرض تفاصيل وإحصائيات السائق",
+        "رسم بياني لأداء السائق",
+        "عرض الشحنات الحالية للسائق"
+      ]
+    }
+  ],
+  "sharedComponents": [
+    "Header with User Info & Logout",
+    "Sidebar Navigation",
+    "Notifications",
+    "Loading Spinner",
+    "Toast Messages",
+    "Confirmation Dialogs",
+    "Map Component (optional)"
+  ],
+  "permissions": [
+    "عرض الشحنات الجاهزة",
+    "تعيين الشحنات للسائقين",
+    "تعديل رسوم التوصيل",
+    "إنشاء وإدارة قوائم السير",
+    "عرض ومراقبة السائقين"
+  ],
+  "navigationFlow": {
+    "afterLogin": "/dispatcher/dashboard",
+    "mainMenu": [
+      "Dashboard",
+      "Ready Shipments",
+      "Assign Shipments",
+      "Update Fees",
+      "Runsheets",
+      "Drivers"
+    ],
+    "workflow": [
+      "1. عرض الشحنات الجاهزة (in_warehouse)",
+      "2. تعيين الشحنات للسائقين",
+      "3. إنشاء قائمة سير للسائق",
+      "4. السائق يبدأ التوصيل",
+      "5. إغلاق قائمة السير بعد انتهاء اليوم"
+    ]
+  },
+  "notes": [
+    "Dispatcher يوزع الشحنات على السائقين",
+    "يمكن تعديل رسوم التوصيل قبل التعيين",
+    "قائمة السير تجمع شحنات السائق ليوم واحد",
+    "يجب إغلاق قائمة السير في نهاية اليوم",
+    "مراقبة أداء السائقين مهمة لتحسين الخدمة",
+    "استخدام JWT Token في Header: Authorization: Bearer <token>",
+    "يفضل دعم الخرائط لتوزيع الشحنات حسب المناطق"
+  ]
+}

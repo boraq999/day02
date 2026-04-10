@@ -1,0 +1,405 @@
+{
+  "role": "Store",
+  "roleArabic": "المتجر",
+  "description": "صاحب المتجر - يدير شحناته وطلبات التجميع والمحفظة المالية",
+  "totalPages": 7,
+  "pages": [
+    {
+      "id": 1,
+      "pageName": "Dashboard",
+      "pageNameArabic": "لوحة التحكم",
+      "route": "/store/dashboard",
+      "description": "نظرة عامة على نشاط المتجر",
+      "displayContent": [
+        "إجمالي الشحنات (الكل، قيد التوصيل، مسلمة، مرتجعة)",
+        "مبلغ COD المحصل",
+        "رصيد المحفظة (متاح، معلق)",
+        "الشحنات الأخيرة",
+        "طلبات التجميع القادمة",
+        "حالة الاشتراك",
+        "إحصائيات سريعة"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/store/dashboard/stats",
+          "description": "جلب إحصائيات Dashboard",
+          "requiredAuth": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/auth/profile",
+          "description": "جلب معلومات المتجر والاشتراك",
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Statistics Cards",
+        "Mini Charts",
+        "Recent Shipments Table",
+        "Upcoming Pickups List",
+        "Subscription Status Card",
+        "Quick Action Buttons"
+      ],
+      "requirements": [
+        "عرض الإحصائيات في بطاقات ملونة",
+        "رسوم بيانية صغيرة للاتجاهات",
+        "جدول مصغر لآخر 5 شحنات",
+        "عرض حالة الاشتراك مع تنبيه إذا قارب على الانتهاء",
+        "أزرار سريعة (إنشاء شحنة، طلب تجميع)",
+        "تحديث تلقائي للبيانات"
+      ]
+    },
+    {
+      "id": 2,
+      "pageName": "Create Shipment",
+      "pageNameArabic": "إنشاء شحنة",
+      "route": "/store/shipments/create",
+      "description": "إنشاء شحنة جديدة",
+      "displayContent": [
+        "نموذج إنشاء شحنة",
+        "معلومات المستلم (الاسم، الهاتف، العنوان)",
+        "اختيار المنطقة",
+        "مبلغ التحصيل (COD)",
+        "نوع الشحنة (عادي، مستعجل، استبدال)",
+        "الوزن والأبعاد",
+        "ملاحظات",
+        "عناصر الشحنة (اختياري)"
+      ],
+      "apis": [
+        {
+          "method": "POST",
+          "endpoint": "/api/store/shipments",
+          "description": "إنشاء شحنة جديدة",
+          "bodyParams": {
+            "recipientName": "string (required)",
+            "recipientPhone": "string (required)",
+            "recipientAddress": "string (required)",
+            "zoneId": "integer (required)",
+            "codAmount": "decimal (required, min 0)",
+            "type": "string (optional: normal, urgent, exchange)",
+            "weight": "decimal (optional)",
+            "dimensions": "string (optional)",
+            "notes": "string (optional)",
+            "items": "array (optional: [{name, quantity, price}])"
+          },
+          "requiredAuth": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/zones",
+          "description": "جلب قائمة المناطق",
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Multi-step Form or Single Form",
+        "Input Fields with Validation",
+        "Zone Dropdown/Select",
+        "Type Radio Buttons",
+        "Items Dynamic List",
+        "Submit Button",
+        "Success/Error Messages"
+      ],
+      "requirements": [
+        "نموذج واضح مع validation",
+        "اختيار المنطقة من قائمة منسدلة",
+        "حساب رسوم التوصيل تلقائياً (عرض تقديري)",
+        "إمكانية إضافة عناصر متعددة للشحنة",
+        "التحقق من صحة رقم الهاتف",
+        "عرض رسالة نجاح مع رقم البوليصة بعد الإنشاء",
+        "إمكانية طباعة البوليصة مباشرة"
+      ]
+    },
+    {
+      "id": 3,
+      "pageName": "My Shipments",
+      "pageNameArabic": "شحناتي",
+      "route": "/store/shipments",
+      "description": "عرض وتتبع جميع الشحنات",
+      "displayContent": [
+        "جدول بجميع الشحنات",
+        "رقم البوليصة، المستلم، الهاتف",
+        "الحالة، النوع، المنطقة",
+        "مبلغ COD، رسوم التوصيل",
+        "تاريخ الإنشاء",
+        "أزرار الإجراءات (تفاصيل، تتبع، طباعة)"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/store/shipments",
+          "description": "جلب شحنات المتجر",
+          "queryParams": [
+            "page",
+            "limit",
+            "status",
+            "type",
+            "dateFrom",
+            "dateTo",
+            "search"
+          ],
+          "requiredAuth": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/store/shipments/:waybillNumber",
+          "description": "جلب تفاصيل شحنة محددة",
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Data Table with Pagination",
+        "Search Bar (by waybill or recipient)",
+        "Filter Dropdowns (Status, Type)",
+        "Date Range Picker",
+        "Status Badges",
+        "Shipment Details Modal",
+        "Tracking Timeline",
+        "Print Button"
+      ],
+      "requirements": [
+        "جدول قابل للفرز والبحث",
+        "فلاتر حسب الحالة والنوع والتاريخ",
+        "عرض الحالة بألوان مميزة",
+        "modal لعرض تفاصيل الشحنة مع timeline للحالات",
+        "إمكانية طباعة البوليصة",
+        "Pagination مع عرض إجمالي العدد",
+        "تحديث الحالة في الوقت الفعلي (optional: WebSocket)"
+      ]
+    },
+    {
+      "id": 4,
+      "pageName": "Pickups",
+      "pageNameArabic": "طلبات التجميع",
+      "route": "/store/pickups",
+      "description": "إدارة طلبات التجميع",
+      "displayContent": [
+        "قائمة بطلبات التجميع",
+        "نوع التجميع (مجدول، مستعجل)",
+        "التاريخ المجدول",
+        "عدد الشحنات المتوقع/الفعلي",
+        "الحالة (معلق، معين، جاري، مكتمل)",
+        "المندوب المعين",
+        "أزرار الإجراءات"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/store/pickups",
+          "description": "جلب طلبات التجميع",
+          "queryParams": ["page", "limit", "status", "type"],
+          "requiredAuth": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/store/pickup",
+          "description": "طلب تجميع جديد",
+          "bodyParams": {
+            "type": "string (required: scheduled, urgent)",
+            "scheduledDate": "date (required, ISO8601)",
+            "estimatedShipments": "integer (required, min 1)",
+            "notes": "string (optional)"
+          },
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Pickups List/Table",
+        "Request Pickup Button",
+        "Request Pickup Modal/Form",
+        "Date Time Picker",
+        "Status Badges",
+        "Pickup Details Modal"
+      ],
+      "requirements": [
+        "عرض طلبات التجميع في قائمة أو جدول",
+        "نموذج طلب تجميع مع اختيار النوع والتاريخ",
+        "Date picker لتحديد تاريخ ووقت التجميع",
+        "عرض الحالة بألوان مميزة",
+        "تنبيه إذا كان هناك طلب تجميع قادم",
+        "عرض معلومات المندوب المعين"
+      ]
+    },
+    {
+      "id": 5,
+      "pageName": "Wallet",
+      "pageNameArabic": "المحفظة",
+      "route": "/store/wallet",
+      "description": "عرض المحفظة المالية والمعاملات",
+      "displayContent": [
+        "الرصيد المتاح",
+        "الرصيد المعلق",
+        "إجمالي الأرباح",
+        "إجمالي السحوبات",
+        "قائمة المعاملات (COD، رسوم، تسويات)",
+        "تاريخ كل معاملة",
+        "نوع المعاملة"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/store/wallet",
+          "description": "جلب معلومات المحفظة",
+          "requiredAuth": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/store/wallet/transactions",
+          "description": "جلب المعاملات",
+          "queryParams": ["page", "limit", "type", "dateFrom", "dateTo"],
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Wallet Summary Cards",
+        "Balance Display",
+        "Transactions Table",
+        "Filter Dropdowns (Type)",
+        "Date Range Picker",
+        "Transaction Type Badges"
+      ],
+      "requirements": [
+        "عرض الرصيد في بطاقات كبيرة وواضحة",
+        "جدول المعاملات قابل للفرز والفلترة",
+        "فلاتر حسب نوع المعاملة والتاريخ",
+        "عرض نوع المعاملة بألوان مميزة (إيداع أخضر، سحب أحمر)",
+        "Pagination للمعاملات",
+        "إمكانية تصدير المعاملات"
+      ]
+    },
+    {
+      "id": 6,
+      "pageName": "Settlements",
+      "pageNameArabic": "التسويات",
+      "route": "/store/settlements",
+      "description": "عرض التسويات المالية",
+      "displayContent": [
+        "قائمة التسويات",
+        "الفترة (من - إلى)",
+        "إجمالي COD المحصل",
+        "إجمالي الرسوم",
+        "صافي المبلغ",
+        "الحالة (معلق، معتمد، مدفوع)",
+        "تاريخ الإنشاء والاعتماد",
+        "أزرار عرض التفاصيل"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/store/settlements",
+          "description": "جلب التسويات",
+          "queryParams": ["page", "limit", "status", "dateFrom", "dateTo"],
+          "requiredAuth": true
+        },
+        {
+          "method": "GET",
+          "endpoint": "/api/store/settlements/:id/details",
+          "description": "جلب تفاصيل تسوية",
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Settlements Table",
+        "Filter Dropdowns (Status)",
+        "Date Range Picker",
+        "Status Badges",
+        "Settlement Details Modal",
+        "Amount Summary"
+      ],
+      "requirements": [
+        "جدول قابل للفرز والفلترة",
+        "عرض الحالة بألوان مميزة",
+        "modal لعرض تفاصيل التسوية (الشحنات المشمولة)",
+        "عرض ملخص المبالغ",
+        "تنبيه للتسويات المعتمدة والجاهزة للدفع",
+        "إمكانية طباعة التسوية"
+      ]
+    },
+    {
+      "id": 7,
+      "pageName": "Exchanges",
+      "pageNameArabic": "الاستبدالات",
+      "route": "/store/exchanges",
+      "description": "إدارة طلبات الاستبدال",
+      "displayContent": [
+        "قائمة طلبات الاستبدال",
+        "الشحنة الأصلية",
+        "سبب الاستبدال",
+        "الحالة (مطلوب، معتمد، مجدول، مكتمل، مرفوض)",
+        "تاريخ الطلب",
+        "أزرار الإجراءات"
+      ],
+      "apis": [
+        {
+          "method": "GET",
+          "endpoint": "/api/store/exchanges",
+          "description": "جلب طلبات الاستبدال",
+          "queryParams": ["page", "limit", "status"],
+          "requiredAuth": true
+        },
+        {
+          "method": "POST",
+          "endpoint": "/api/store/exchanges",
+          "description": "طلب استبدال",
+          "bodyParams": {
+            "originalShipmentId": "integer (required)",
+            "reason": "string (required)",
+            "notes": "string (optional)"
+          },
+          "requiredAuth": true
+        }
+      ],
+      "uiComponents": [
+        "Exchanges Table/List",
+        "Request Exchange Button",
+        "Request Exchange Modal/Form",
+        "Shipment Selector",
+        "Status Badges",
+        "Exchange Details Modal"
+      ],
+      "requirements": [
+        "عرض طلبات الاستبدال في جدول أو قائمة",
+        "نموذج طلب استبدال مع اختيار الشحنة الأصلية",
+        "عرض الحالة بألوان مميزة",
+        "modal لعرض تفاصيل الاستبدال",
+        "إمكانية إلغاء طلب الاستبدال (إذا كان معلق)"
+      ]
+    }
+  ],
+  "sharedComponents": [
+    "Header with Store Name & Logout",
+    "Sidebar Navigation",
+    "Breadcrumbs",
+    "Notifications Dropdown",
+    "Loading Spinner",
+    "Toast Messages",
+    "Confirmation Dialogs"
+  ],
+  "permissions": [
+    "إنشاء وعرض الشحنات الخاصة بالمتجر فقط",
+    "طلب تجميع",
+    "عرض المحفظة والتسويات",
+    "طلب استبدال",
+    "لا يمكن رؤية بيانات المتاجر الأخرى"
+  ],
+  "navigationFlow": {
+    "afterLogin": "/store/dashboard",
+    "mainMenu": [
+      "Dashboard",
+      "Create Shipment",
+      "My Shipments",
+      "Pickups",
+      "Wallet",
+      "Settlements",
+      "Exchanges"
+    ]
+  },
+  "notes": [
+    "المتجر يرى بياناته فقط",
+    "يجب التحقق من الاشتراك قبل إنشاء شحنات",
+    "عرض تنبيه إذا اقترب الاشتراك من الانتهاء",
+    "حساب الرسوم يعتمد على المنطقة ونوع الشحنة والاشتراك",
+    "استخدام JWT Token في Header: Authorization: Bearer <token>"
+  ]
+}
