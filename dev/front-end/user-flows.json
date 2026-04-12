@@ -519,7 +519,6 @@
           "action": "الدفع للمتجر",
           "page": "External Process",
           "api": "N/A",
-          "shipmentStatus": "delivered",
           "details": "عملية الدفع الفعلية (تحويل بنكي، نقدي، إلخ)"
         },
         {
@@ -647,4 +646,192 @@
         },
         {
           "step": 3,
-          "actor": "Admin
+          "actor": "Admin",
+          "action": "تفعيل اشتراك للمتجر",
+          "page": "Store Subscriptions",
+          "api": "POST /api/admin/stores/:id/subscribe",
+          "shipmentStatus": "N/A",
+          "details": "الأدمن يفعل اشتراك للمتجر بخطة معينة"
+        },
+        {
+          "step": 4,
+          "actor": "System",
+          "action": "تفعيل الاشتراك",
+          "page": "N/A",
+          "api": "Internal",
+          "shipmentStatus": "N/A",
+          "details": "النظام يفعل الاشتراك ويحدد تاريخ البداية والنهاية"
+        },
+        {
+          "step": 5,
+          "actor": "Store",
+          "action": "استخدام الاشتراك",
+          "page": "Dashboard",
+          "api": "N/A",
+          "shipmentStatus": "N/A",
+          "details": "المتجر يستخدم الاشتراك (شحنات مجانية، خصومات)"
+        },
+        {
+          "step": 6,
+          "actor": "System",
+          "action": "تتبع الاستخدام",
+          "page": "N/A",
+          "api": "Internal",
+          "shipmentStatus": "N/A",
+          "details": "النظام يتتبع عدد الشحنات والتجميعات المستخدمة"
+        },
+        {
+          "step": 7,
+          "actor": "System",
+          "action": "تنبيه انتهاء الاشتراك",
+          "page": "N/A",
+          "api": "Internal",
+          "shipmentStatus": "N/A",
+          "details": "النظام يرسل تنبيه قبل انتهاء الاشتراك"
+        },
+        {
+          "step": 8,
+          "actor": "Admin",
+          "action": "تجديد الاشتراك",
+          "page": "Store Subscriptions",
+          "api": "PUT /api/admin/subscriptions/:id/renew",
+          "shipmentStatus": "N/A",
+          "details": "الأدمن يجدد الاشتراك"
+        },
+        {
+          "step": 9,
+          "actor": "System",
+          "action": "تحديث الاشتراك",
+          "page": "N/A",
+          "api": "Internal",
+          "shipmentStatus": "N/A",
+          "details": "النظام يحدث تاريخ الانتهاء ويعيد تعيين الاستخدام"
+        }
+      ],
+      "involvedRoles": ["Admin", "Store", "System"],
+      "duration": "شهري أو سنوي",
+      "notes": [
+        "الأدمن يدير الاشتراكات فقط (المتجر لا يشترك بنفسه)",
+        "الاشتراك يحدد عدد الشحنات المجانية",
+        "نسبة الخصم تطبق على رسوم التوصيل",
+        "التجديد يعيد تعيين العدادات الشهرية"
+      ]
+    },
+    {
+      "id": 8,
+      "flowName": "Damage Claim Flow",
+      "flowNameArabic": "مسار مطالبات التوالف",
+      "description": "كيف يتم التعامل مع الشحنات التالفة أو المفقودة",
+      "steps": [
+        {
+          "step": 1,
+          "actor": "Store",
+          "action": "اكتشاف توالف/فقدان",
+          "page": "My Shipments",
+          "api": "GET /api/store/shipments",
+          "shipmentStatus": "delivered أو returned_to_store",
+          "details": "المتجر يكتشف أن الشحنة تالفة أو ناقصة عند الاستلام"
+        },
+        {
+          "step": 2,
+          "actor": "Store",
+          "action": "تقديم مطالبة توالف",
+          "page": "Damage Claims",
+          "api": "POST /api/store/damage-claims",
+          "shipmentStatus": "N/A",
+          "details": "المتجر يقدم مطالبة مع وصف التلف وصور (إن وجدت)"
+        },
+        {
+          "step": 3,
+          "actor": "System",
+          "action": "إنشاء المطالبة",
+          "page": "N/A",
+          "api": "Internal",
+          "shipmentStatus": "N/A",
+          "details": "النظام ينشئ المطالبة بحالة pending"
+        },
+        {
+          "step": 4,
+          "actor": "Admin",
+          "action": "مراجعة المطالبة",
+          "page": "Damage Claims Management",
+          "api": "GET /api/admin/damage-claims",
+          "shipmentStatus": "N/A",
+          "details": "الأدمن يراجع المطالبة والصور والتفاصيل"
+        },
+        {
+          "step": 5,
+          "actor": "Admin",
+          "action": "التحقق من الشحنة",
+          "page": "All Shipments",
+          "api": "GET /api/admin/shipments/:waybillNumber",
+          "shipmentStatus": "N/A",
+          "details": "الأدمن يتحقق من مسار الشحنة ونقاط التلف المحتملة"
+        },
+        {
+          "step": 6,
+          "actor": "Admin",
+          "action": "قرار: اعتماد أو رفض",
+          "page": "Damage Claims Management",
+          "api": "PUT /api/admin/damage-claims/:id/approve أو /reject",
+          "shipmentStatus": "N/A",
+          "details": "الأدمن يعتمد المطالبة (بمبلغ التعويض) أو يرفضها مع سبب"
+        },
+        {
+          "step": 7,
+          "actor": "System",
+          "action": "إنشاء تعويض",
+          "page": "N/A",
+          "api": "Internal",
+          "shipmentStatus": "N/A",
+          "details": "إذا اعتمدت المطالبة، النظام ينشئ معاملة تعويض"
+        },
+        {
+          "step": 8,
+          "actor": "System",
+          "action": "تحديث المحفظة",
+          "page": "N/A",
+          "api": "Internal",
+          "shipmentStatus": "N/A",
+          "details": "النظام يضيف مبلغ التعويض لمحفظة المتجر"
+        },
+        {
+          "step": 9,
+          "actor": "Store",
+          "action": "عرض حالة المطالبة",
+          "page": "Damage Claims",
+          "api": "GET /api/store/damage-claims",
+          "shipmentStatus": "N/A",
+          "details": "المتجر يرى حالة المطالبة (معلقة، معتمدة، مرفوضة)"
+        },
+        {
+          "step": 10,
+          "actor": "Store",
+          "action": "استلام التعويض",
+          "page": "Wallet",
+          "api": "GET /api/store/wallet",
+          "shipmentStatus": "N/A",
+          "details": "المتجر يرى الرصيد المتاح بعد إضافة التعويض"
+        }
+      ],
+      "involvedRoles": ["Store", "Admin", "System"],
+      "duration": "1-5 أيام",
+      "notes": [
+        "المطالبة يجب تقديمها خلال فترة محددة (مثلاً 48 ساعة)",
+        "يجب إرفاق صور للشحنة التالفة",
+        "مبلغ التعويض يحدده الأدمن بناءً على قيمة الشحنة",
+        "التعويض يضاف كرصيد في محفظة المتجر",
+        "يمكن رفض المطالبة إذا لم يثبت التلف"
+      ]
+    }
+  ],
+  "summary": {
+    "totalFlows": 8,
+    "flowsByCategory": {
+      "الشحنات": [1, 2, 3, 4],
+      "المالية": [5, 6],
+      "الإدارة": [7, 8]
+    },
+    "allRoles": ["Store", "Picker", "Warehouse Manager", "Dispatcher", "Driver", "Admin", "System"]
+  }
+}
